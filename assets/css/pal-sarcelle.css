@@ -2015,4 +2015,17 @@ html.theme-light #burger-tabs-list .menu-sec>.menu-sec-h[data-fold]:hover{backgr
 .dmq-nav button{color:#089595}
 html.theme-light .dm-quiz{background:#eef7f8}
 html.theme-light .dmq-opts button,html.theme-light .dmq-pick{border-color:#d5dfe0}
+html:not(.ui-pro) .hub-bar .hub-name{color:var(--hc,#0bd1d5)}
+html:not(.ui-pro) .hub-bar .hub-tab{color:#eaf5f6!important;background:color-mix(in srgb,var(--tc,#199ea7) 16%,rgba(11,23,24,.6))!important;border:1px solid color-mix(in srgb,var(--tc,#199ea7) 55%,transparent)!important}
+html:not(.ui-pro) .hub-bar .hub-tab::before{background:var(--tc,#199ea7);box-shadow:0 0 6px color-mix(in srgb,var(--tc,#199ea7) 70%,transparent)}
+html:not(.ui-pro) .hub-bar .hub-tab:hover{background:color-mix(in srgb,var(--tc,#199ea7) 30%,rgba(11,23,24,.6))!important}
+html:not(.ui-pro) .hub-bar .hub-tab.is-on{background:var(--tc,#199ea7)!important;border-color:var(--tc,#199ea7)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--tc,#199ea7) 45%,transparent)!important}
+html.theme-light:not(.ui-pro) .hub-bar .hub-tab{color:#0b1718!important;background:color-mix(in srgb,var(--tc,#199ea7) 10%,#fff)!important}
+html.theme-light:not(.ui-pro) .hub-bar .hub-tab:hover{background:color-mix(in srgb,var(--tc,#199ea7) 20%,#fff)!important}
+html.theme-light:not(.ui-pro) .hub-bar .hub-tab.is-on{background:var(--tc,#199ea7)!important}
+.dmq-form input{border:1px solid rgba(150,165,166,.4)}
+.dmq-ok{background:#089595}
+.dmq-fa [data-skip]{color:#089595}
+.dmq-dates{background:rgba(8,149,149,.08)}
+html.theme-light .dmq-form input{border-color:#cdd6d6}
 html:not(.theme-light){background:radial-gradient(1100px 760px at 92% 110%,rgba(48,158,166,0.26),transparent 62%),radial-gradient(900px 600px at 0% -10%,rgba(57,188,198,0.1),transparent 60%),linear-gradient(150deg,#03090a 0%,#071718 35%,#0b2628 70%,#123c3f 100%) fixed!important}
