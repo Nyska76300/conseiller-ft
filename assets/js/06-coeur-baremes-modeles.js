@@ -370,20 +370,33 @@
         vigilance: "Toute démission notifiée AVANT la délivrance de l'attestation entraîne le refus irréversible d'ouverture de droit."
       },
       {
-        id: "contrat_insertion_cui",
-        title: "Démission : Contrat d'insertion (IAE, CUI-CIE, CUI-CAE) pour un emploi ou une formation",
+        id: "contrat_insertion_iae",
+        title: "Démission : Contrat d'insertion par l'activité (IAE) pour un emploi ou une formation",
         category: "Professionnel & Création",
-        summary: "Rupture d'un contrat d'insertion pour exercer un emploi d'au moins 6 mois ou suivre une formation certifiante.",
-        tag: "Dém. légitime – Art. 2 § 2 f) et g)",
+        summary: "Rupture par le salarié d'un contrat de l'insertion par l'activité économique pour exercer un nouvel emploi ou suivre une formation.",
+        tag: "Dém. légitime – Art. 2 § 2 f)",
         badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
         icon: "briefcase",
-        conditions: "f) Contrat d'insertion par l'activité (structure de l'IAE) : rupture par le salarié pour exercer un nouvel emploi ou suivre une formation, sans durée minimale. g) CUI-CIE ou CUI-CAE : rupture par le salarié pour un CDD d'au moins 6 mois, un CDI ou une formation qualifiante.",
+        conditions: "Le salarié d'une structure de l'insertion par l'activité économique (chantier d'insertion, entreprise d'insertion, association intermédiaire, ETTI) rompt son contrat pour exercer un nouvel emploi ou suivre une action de formation. Aucune durée minimale n'est exigée pour le nouvel emploi.",
+        justificatifs: ["Contrat d'insertion (IAE)", "Contrat du nouvel emploi ou attestation d'entrée en formation", "Attestation employeur"],
+        delais: "Rupture en vue de la prise de poste ou de l'entrée en formation.",
+        vigilance: "Contrairement aux CUI (cas g), pas de condition de CDI ou de CDD de 6 mois."
+      },
+      {
+        id: "contrat_insertion_cui",
+        title: "Démission : Contrat unique d'insertion (CUI-CIE, CUI-CAE) pour un CDI, un CDD de 6 mois ou une formation",
+        category: "Professionnel & Création",
+        summary: "Rupture d'un CUI-CIE ou CUI-CAE par le salarié pour un CDI, un CDD d'au moins 6 mois ou une formation qualifiante.",
+        tag: "Dém. légitime – Art. 2 § 2 g)",
+        badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+        icon: "briefcase",
+        conditions: "Le salarié rompt son CUI-CIE ou CUI-CAE pour occuper un CDI, un CDD d'au moins 6 mois, ou pour suivre une formation qualifiante.",
         justificatifs: [
           "Contrat de travail initial d'insertion (CUI-CAE, etc.)",
           "Nouveau contrat de travail $\ge 6$ mois ou convention de formation validée"
         ],
         delais: "Rupture directe en vue de la prise de poste ou début de formation.",
-        vigilance: "La condition de 6 mois ou de CDI ne vaut que pour les CUI (cas g) ; pour un contrat de l'IAE (cas f), tout nouvel emploi ou toute formation suffit."
+        vigilance: "Le nouvel emploi doit être un CDI ou un CDD d'au moins 6 mois. Pour un contrat de l'IAE, voir le cas f)."
       },
       {
         id: "service_civique_volontariat",

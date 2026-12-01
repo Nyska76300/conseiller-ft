@@ -67,7 +67,13 @@
     }
     if (!host) {
       const bar = v.querySelector('.hub-bar');
-      if (bar) { host = document.createElement('div'); host.className = 'th-act-host th-act-under'; bar.parentNode.insertBefore(host, bar.nextSibling); }
+      if (bar) {
+        /* une seule rangée d'actions : on réutilise celle déjà posée sous la barre (sinon elle se multipliait à chaque passage) */
+        const old = [...bar.parentNode.querySelectorAll(':scope > .th-act-under')];
+        old.slice(1).forEach(x => x.remove());
+        host = old[0] || null;
+        if (!host) { host = document.createElement('div'); host.className = 'th-act-host th-act-under'; bar.parentNode.insertBefore(host, bar.nextSibling); }
+      }
     }
     if (!host) return syncFloat(false);
     let box = host.querySelector('.th-act'); if (!box) { box = document.createElement('div'); box.className = 'th-act'; host.appendChild(box); }
