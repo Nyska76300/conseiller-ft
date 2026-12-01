@@ -2471,3 +2471,4 @@ html.theme-light .wg-form input:not([type=checkbox]){background:#fff}
 .wg-fa .pri{background:#0a84ff;border-color:#0a84ff;color:#fff}
 .wg-err{margin:0;font-size:.78rem;color:#e11d48}.wg-err:empty{display:none}
 .wg-ini{font-size:12px;font-weight:800;color:#fff;letter-spacing:.02em}
+.pro-wg-pan .wg-row small{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

@@ -65,3 +65,9 @@ S'il y en a, ajouter une entrée dans `updates` **sans `bareme`**, pour préveni
 ```
 
 Ne jamais modifier soi-même le texte d'un modèle officiel dans la veille : la correction se fait après validation de l'administrateur.
+
+## Calendrier d'actualisation (widget)
+
+Les dates d'actualisation et de paiement sont dans `assets/js/83-calendrier-actualisation.js` (`FT_ACTU_CAL`).
+Quand France Travail ou service-public.fr publie le calendrier de l'année suivante (en général mi-décembre),
+ajouter les 12 lignes `[mois, ouverture, premiers virements, clôture]` sur une branche `veille/<id>` (règle du point 5).

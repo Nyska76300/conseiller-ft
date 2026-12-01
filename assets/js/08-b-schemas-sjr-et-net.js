@@ -87,7 +87,7 @@
       '<text class="sc-t" x="380" y="190" text-anchor="middle">Calendrier de la prolongation (avenant n°2)</text>' +
       '<text class="sc-s" x="380" y="212" text-anchor="middle">60 jours avant le plafond : information de l’allocataire</text>' +
       '<text class="sc-s" x="380" y="230" text-anchor="middle">Demande possible dès l’information, jusqu’à 30 jours après le plafond</text>' +
-      '<text class="sc-s" x="380" y="248" text-anchor="middle">Examen dans le mois suivant le 360e jour ; refus : instance paritaire sous 30 jours</text></svg>';
+      '<text class="sc-s" x="380" y="248" text-anchor="middle">Bilan dans le mois suivant le 365e jour ; refus : instance paritaire sous 30 jours</text></svg>';
   }
   const SC = [
     ['arbre', 'Arbre de décision', () => '<p class="sc-intro">Parcours pas à pas, puis schéma complet à imprimer.</p><div id="sc-tree" class="sc-tree"></div><div class="sc-fig">' + svgDemission() + '</div>'],
@@ -115,14 +115,14 @@
     const den = emploi + retenus;
     return { sr: sr, span: span, emploi: emploi, inactifs: inactifs, retenus: retenus, den: den, sjr: den > 0 ? sr / den : 0 };
   };
-  const RET = { retraite: 0.03, retraiteSeuil: 32.13, csg: 0.062, crds: 0.005, assiette: 0.9825, seuilCsg: 61, alsaceAgricole: 0.012, alsaceAutre: 0.015 };
+  const RET = { retraite: 0.03, retraiteSeuil: 32.13, csgReduit: 0.038, csg: 0.062, crds: 0.005, assiette: 0.9825, seuilCsg: 61, alsaceAgricole: 0.012, alsaceAutre: 0.015 };
   window.ftNetCompute = function (p) {
     const aj = +p.aj || 0, sjr = +p.sjr || 0, type = p.type || 'are';
     const retraite = Math.min(RET.retraite * sjr, Math.max(0, aj - RET.retraiteSeuil));
     let csg = 0, crds = 0, alsace = 0;
     if (type === 'are' && !p.exo) {
       const base = (aj - retraite) * RET.assiette;
-      csg = base * RET.csg; crds = base * RET.crds;
+      csg = base * (p.csgTaux === 'reduit' ? RET.csgReduit : RET.csg); crds = base * RET.crds;
       if (p.alsace === 'agricole') alsace = base * RET.alsaceAgricole; else if (p.alsace === 'autre') alsace = base * RET.alsaceAutre;
       const plafond = Math.max(0, aj - retraite - RET.seuilCsg), tot = csg + crds + alsace;
       if (tot > plafond) { const k = plafond / tot; csg *= k; crds *= k; alsace *= k; }
@@ -141,11 +141,12 @@
     '<label>Premier jour du plus ancien contrat<input id="sj-d1" type="date" oninput="ftSjRun()"></label>' +
     '<label>Dernier jour du dernier contrat<input id="sj-d2" type="date" oninput="ftSjRun()"></label>' +
     nIn('sj-emploi', 'Jours calendaires couverts par des contrats') +
-    '<p class="wiz-hint">Hors indemnités de rupture, préavis non effectué et congés payés compensateurs. Les salaires des périodes de suspension indemnisées (maladie, maternité, activité partielle…) sont reconstitués par France Travail : à ajouter au total saisi.</p></section>' +
+    '<p class="wiz-hint">Hors indemnités de rupture, préavis non effectué et congés payés compensateurs. Les salaires des périodes de suspension indemnisées (maladie, maternité, activité partielle, APLD rebond depuis le 01/09/2026, congé supplémentaire de naissance…) sont reconstitués par France Travail : à ajouter au total saisi.</p></section>' +
     '<section id="sj-out" class="dl-result"></section></div>' +
     '<div id="sj-pane-net" class="dl-layout" hidden><section class="dl-form"><h3 class="dl-h">Allocation</h3>' + nIn('sj-aj', 'Allocation journalière brute (€)') + nIn('sj-sjr', 'Salaire journalier de référence (€)') +
     '<label>Type d’allocation<select id="sj-type" onchange="ftSjRun()"><option value="are">ARE</option><option value="aref">ARE-F ou ASP (retraite complémentaire seule)</option></select></label>' +
     '<label>Régime local<select id="sj-alsace" onchange="ftSjRun()"><option value="">Aucun</option><option value="autre">Alsace-Moselle (1,50 %)</option><option value="agricole">Alsace-Moselle, salarié agricole (1,20 %)</option></select></label>' +
+    '<label>Taux de CSG (selon le revenu fiscal de référence)<select id="sj-csgt" onchange="ftSjRun()"><option value="normal">Taux normal 6,2 %</option><option value="reduit">Taux réduit 3,8 %</option></select></label>' +
     '<label class="dl-check"><input id="sj-exo" type="checkbox" onchange="ftSjRun()"> Exonéré de CSG et CRDS (revenu fiscal sous le seuil)</label>' +
     '<p class="wiz-hint">Mayotte non géré. Le prélèvement à la source de l’impôt n’est pas calculé.</p></section><section id="sj-nout" class="dl-result"></section></div>');
   let sjTab = 'sjr';
@@ -171,7 +172,7 @@
       window.__sjr = r;
     } else {
       const aj = v('sj-aj'), sjr = v('sj-sjr');
-      const r = ftNetCompute({ aj: aj, sjr: sjr, type: $('sj-type').value, alsace: $('sj-alsace').value, exo: $('sj-exo').checked });
+      const r = ftNetCompute({ aj: aj, sjr: sjr, type: $('sj-type').value, alsace: $('sj-alsace').value, exo: $('sj-exo').checked, csgTaux: ($('sj-csgt') || {}).value });
       $('sj-nout').innerHTML = !aj ? '<p class="wiz-hint">Saisissez l’allocation journalière brute et le SJR.</p>' :
         '<div class="wiz-hero is-ok"><span>Allocation nette estimée</span><strong>' + fmt(r.net) + ' € / jour</strong></div>' +
         '<div class="rg-calc"><div class="rg-row"><div class="rg-k">Brute</div><div class="rg-f">' + fmt(r.aj) + ' €</div></div>' +
@@ -180,7 +181,7 @@
         '<div class="rg-row"><div class="rg-k">CRDS</div><div class="rg-f">− ' + fmt(r.crds) + ' € (0,5 %)</div></div>' +
         (r.alsace ? '<div class="rg-row"><div class="rg-k">Alsace-Moselle</div><div class="rg-f">− ' + fmt(r.alsace) + ' €</div></div>' : '') +
         '<div class="rg-row"><div class="rg-k">Net mensuel (30 jours)</div><div class="rg-f">' + fmt(r.net * 30) + ' €</div></div></div>' +
-        wizAlert('info', 'Estimation à ± 0,02 €/jour (arrondis). À confirmer : base exacte de la CSG et application du seuil de 61 € (voir la page Sources et vérification).');
+        wizAlert('info', 'Estimation à ± 0,02 €/jour (arrondis). Base de la CSG et de la CRDS : (allocation − retraite complémentaire) × 98,25 %, conforme aux exemples de la fiche Unédic. Sous 61 € par jour, pas de CSG ni de CRDS ; au-dessus, la retenue est limitée pour ne pas descendre sous 61 € (cas non détaillé par la fiche).');
     }
   };
   window.ftSjUse = () => { const r = window.__sjr; if (!r || !r.sjr) return; const e = $('sim-sjr-att'); if (e) { e.value = r.sjr.toFixed(2); e.dispatchEvent(new Event('input', { bubbles: true })); } switchNavTab('1'); showToast('SJR repris dans le simulateur', 'success'); };
