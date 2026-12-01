@@ -2,6 +2,10 @@
   /* Nouveautés : ajouter une entrée en haut de la liste à chaque mise à jour
      (v = même valeur que la balise ft-version). */
   var NEWS = [
+    { v: '2026-12-01.1', date: '01/12/2026', items: [
+      'Démission : nouvelle rubrique « Non légitime & cas particuliers » (démission ordinaire, emploi qui n’est pas le dernier, démission pendant l’indemnisation, reprise du reliquat après radiation, rupture d’essai par le salarié, rupture anticipée de CDD, prise d’acte et résiliation judiciaire, abandon de poste).',
+      'Démission : références mises à jour (règlement général de 2024, art. 2 § 2 a) à q)) ; emploi repris quitté dans les 65 jours travaillés (et non 88) ; création d’entreprise sans délai de 36 mois ; service civique et VSI ; contrats d’insertion IAE et CUI précisés.'
+    ] },
     { v: '2026-11-27.35', date: '27/11/2026', items: [
       'Téléphone et tablette : une flèche à droite ouvre ou ferme la barre de widgets (le choix est gardé) ; le bouton Menu disparaît, les onglets du haut suffisent.'
     ] },

@@ -11,9 +11,9 @@
     }
     if (!DEMISSION_MOTIFS.some(x => x.id === 'abandon_poste')) {
       DEMISSION_MOTIFS.push({
-        id: 'abandon_poste', title: 'Abandon de poste : présumé démission', category: 'Professionnel & Création',
+        id: 'abandon_poste', title: 'Abandon de poste : présumé démission', category: 'Non légitime & cas particuliers',
         summary: 'Le salarié qui abandonne volontairement son poste est présumé avoir démissionné : la fin de contrat est traitée comme une démission.',
-        tag: 'Dém. non légitime - présomption', badgeColor: 'bg-amber-500/10 text-amber-300 border-amber-500/20', icon: 'user-x',
+        tag: 'Non légitime – présomption (L. 1237-1-1)', badgeColor: 'bg-rose-500/10 text-rose-300 border-rose-500/20', icon: 'user-x',
         conditions: 'Même régime que la démission : aucun droit à l’ARE sauf motif légitime. Les voies habituelles restent ouvertes : 65 jours ou 455 heures travaillés depuis la fin du contrat, ou réexamen par l’instance paritaire après 121 jours de chômage non indemnisé.',
         justificatifs: ['Attestation employeur mentionnant le motif de rupture', 'Éventuels justificatifs d’un motif légitime (plainte, jugement sur salaires impayés…)'],
         delais: 'Réexamen possible à partir du 121e jour de chômage non indemnisé ; l’ARE démarre au 122e jour si l’avis est favorable.',
