@@ -2455,10 +2455,6 @@ html.theme-light:not(.ui-pro) .hub-bar .hub-tab.is-on{color:#fff!important;backg
 .dmq-dates{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(10,132,255,.08);font-size:.8rem}
 .dmq-dates dt{font-weight:600;opacity:.8}.dmq-dates dd{margin:0;font-weight:700}
 html.theme-light .dmq-form input{background:#fff;border-color:#cbd5e1}
-/* Thème classique : icônes du menu pleines et colorées (comme le style institutionnel) */
-html:not(.ui-pro) #burger-tabs-list button>div:first-child{background:linear-gradient(180deg,color-mix(in srgb,currentColor 70%,#fff),currentColor 60%,color-mix(in srgb,currentColor 85%,#000))!important;border:0!important;border-radius:11px!important;box-shadow:0 2px 6px color-mix(in srgb,currentColor 35%,transparent),inset 0 1px 0 rgba(255,255,255,.4)!important}
-html:not(.ui-pro) #burger-tabs-list button>div:first-child :is(svg,i){color:#fff!important;stroke:#fff!important}
-html:not(.ui-pro) #burger-tabs-list button .text-xs,html:not(.ui-pro) #burger-tabs-list button .font-bold{font-size:.9rem}
 /* Barre de widgets : édition comme les liens utiles */
 #pro-wg-ed .pro-hb-r{cursor:grab}#pro-wg-ed .pro-hb-r.drag{opacity:.45}#pro-wg-ed .pro-hb-r.drop{outline:2px dashed #0a84ff;outline-offset:2px}
 #pro-wg-ed .wg-grip{opacity:.45;margin-right:6px;font-size:.8rem;letter-spacing:-2px;cursor:grab}
