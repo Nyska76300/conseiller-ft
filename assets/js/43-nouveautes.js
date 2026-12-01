@@ -2,6 +2,7 @@
   /* Nouveautés : ajouter une entrée en haut de la liste à chaque mise à jour
      (v = même valeur que la balise ft-version). */
   var NEWS = [
+    { v: '2026-12-01.10', date: '01/12/2026', items: ['Accueil : les blocs de la carte Repères sont repliés au départ (les repères sont aussi dans la barre de widgets).', 'Thème classique : sommaire des pages Règles (à gauche sur ordinateur, en pastilles sur téléphone) ; flèche pour ouvrir ou fermer les widgets sur téléphone.'] },
     { v: '2026-12-01.9', date: '01/12/2026', items: ['Thème classique : retour des icônes d’origine dans le menu.'] },
     { v: '2026-12-01.8', date: '01/12/2026', items: ['Widgets, comme les liens utiles : renommer un widget, changer sa couleur, réordonner par glisser-déposer, et ajouter ses propres liens (nom, adresse, couleur, initiales). Réglages gardés avec le compte.'] },
     { v: '2026-12-01.7', date: '01/12/2026', items: ['Thème classique : barre du haut identique au style institutionnel (boutons colorés en icônes, « Outils » retiré : le Menu et les onglets suffisent).', 'Thème classique : icônes du menu pleines et colorées comme les onglets ; barre de widgets flottante et plus transparente.'] },

@@ -687,7 +687,8 @@
   function after() { try { wgBuild(); foot(); home(); simLayout(); rulesToc(); iosify(); syncHubBars(); hubIcons(); } catch (e) { console.warn(e); } }
   if (!PRO) {
     /* thème classique : barre de widgets, et la barre du haut perd les boutons repris par les widgets */
-    const go = () => { try { wgBuild(); } catch (e) { console.warn(e); } };
+    const go = () => { try { wgBuild(); rulesToc(); } catch (e) { console.warn(e); } };
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.rg-tab')) setTimeout(rulesToc, 60); });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
     setTimeout(go, 1300);
     return;

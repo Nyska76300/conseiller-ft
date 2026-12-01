@@ -10,7 +10,7 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'css', 'ui-pro.css')
 OUT = os.path.join(ROOT, 'assets', 'css', 'widgets-classique.css')
-KEEP = re.compile(r'pro-wg|\.wg-|wg-m-|body>\.ft-split-host|#ft-foot\b|#floating-calculator|#datecalc-popover|header :is\(#datecalc-toggle')
+KEEP = re.compile(r'pro-toc|pro-rules|pro-wg|\.wg-|wg-m-|body>\.ft-split-host|#ft-foot\b|#floating-calculator|#datecalc-popover|header :is\(#datecalc-toggle')
 HDR = re.compile(r'header>div:last-child>button|header>div:last-child\{|header #ft-acct>button|#ft-pi-btn|#rp-btn|#ft-tts|#datecalc-toggle|#header-calc-btn|#theme-toggle-btn|#data-btn|#ft-prefs-btn|#ft-tools-btn|^html\.ui-pro(\.theme-light|:not\(\.theme-light\))? header( button| a| input)?$')
 VARS = {'html.ui-pro', 'html.ui-pro:not(.theme-light)'}
 
@@ -74,6 +74,8 @@ html.wg-on .pro-wg{background:rgba(255,255,255,.34)!important;backdrop-filter:bl
 html.wg-on:not(.theme-light) .pro-wg{background:rgba(18,28,52,.36)!important;border-color:rgba(160,190,255,.22)!important;box-shadow:0 16px 36px rgba(0,0,0,.4)!important}
 html.wg-on .pro-wg-tog{background:rgba(255,255,255,.5)!important}
 html.wg-on:not(.theme-light) .pro-wg-tog{background:rgba(18,28,52,.5)!important}
+@media print{html.wg-on .pro-toc{display:none!important}html.wg-on .rg-panel.pro-rules{display:block!important}}
+html.wg-on .pro-toc a{color:inherit;opacity:.85}
 /* Thème classique : libellés des boutons du haut masqués comme dans le style institutionnel */
 html.wg-on header #ft-tts span:not(.sr-only),html.wg-on header #ft-pi-btn span:not(.sr-only){display:none!important}"""
 

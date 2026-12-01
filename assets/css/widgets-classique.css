@@ -19,6 +19,16 @@ html.wg-on #ft-pi-btn{background:transparent!important}
 html.wg-on header #ft-acct>button{padding:0 11px!important}
 html.wg-on{--st-ok:#1a7f37;--st-ok-bg:#e9f6ee;--st-ko:#c42b2b;--st-ko-bg:#fdeeee;--st-wa:#a85a00;--st-wa-bg:#fff4e0}
 html.wg-on:not(.theme-light){--st-ok:#4cc673;--st-ok-bg:rgba(76,198,115,.13);--st-ko:#ff6b6b;--st-ko-bg:rgba(255,107,107,.13);--st-wa:#ffb340;--st-wa-bg:rgba(255,179,64,.13)}
+html.wg-on .rg-panel.pro-rules{display:grid;grid-template-columns:180px minmax(0,1fr);column-gap:28px;align-items:start}
+html.wg-on .rg-panel.pro-rules>:not(.pro-toc){grid-column:2}
+html.wg-on .pro-toc{grid-column:1;grid-row:1/span 50;position:sticky;top:12px;display:flex;flex-direction:column;gap:2px;padding:10px 0;border-right:1px solid var(--pro-line)}
+html.wg-on .pro-toc b{font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--pro-mute);padding:0 10px 6px}
+html.wg-on .pro-toc a{padding:6px 10px;border-left:2px solid transparent;margin-left:-1px;font-size:.82rem;font-weight:600;color:var(--pro-sub);text-decoration:none}
+html.wg-on .pro-toc a:hover{color:var(--pro-blue);border-left-color:var(--pro-blue)}
+@media (max-width:900px){
+  html.wg-on .rg-panel.pro-rules{display:block}
+  html.wg-on .pro-toc{display:none}
+}
 html.wg-on{--pro-sh1:0 1px 2px rgba(16,32,72,.06),0 4px 14px rgba(16,32,72,.06);--pro-sh2:0 2px 4px rgba(16,32,72,.06),0 12px 32px rgba(16,32,72,.10);--pro-card-g:linear-gradient(180deg,#ffffff 0%,#fbfcfe 100%);--pro-btn-g:linear-gradient(180deg,#2a7bf4 0%,#0b5cd5 100%)}
 html.wg-on:not(.theme-light){--pro-sh1:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28);--pro-sh2:0 2px 6px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.38);--pro-card-g:linear-gradient(180deg,#16233d 0%,#111b30 100%);--pro-btn-g:linear-gradient(180deg,#4c8ffa 0%,#2463d8 100%)}
 html.wg-on.theme-light header{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(250,252,255,.92))!important}
@@ -112,6 +122,12 @@ html.wg-on:not(.theme-light){--pro-card-g:linear-gradient(160deg,#1a2c55 0%,#152
   html.wg-on .pro-wg-pan{left:10px!important;right:52px!important;top:50%!important;bottom:auto!important;width:auto!important;max-height:74vh!important;transform:translateY(-50%)!important}
   html.wg-on body>.ft-split-host,html.wg-on #ft-foot{margin-right:46px!important}
   html.wg-on #floating-calculator,html.wg-on #datecalc-popover{right:50px!important}
+  html.wg-on .rg-panel.pro-rules{display:block}
+  html.wg-on .pro-toc{display:flex!important;flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;gap:6px;padding:8px 2px!important;margin-bottom:8px;border-right:0!important;border-bottom:1px solid var(--pro-line);background:var(--pro-bg,transparent);backdrop-filter:blur(10px)}
+  html.wg-on .pro-toc>*{flex:none;white-space:nowrap}
+  html.wg-on .pro-toc{background:transparent!important;backdrop-filter:none!important;margin-left:0!important;margin-right:0!important;padding:4px 0 10px!important}
+  html.wg-on .pro-toc b{display:none}
+  html.wg-on .pro-toc a{border:1px solid var(--pro-line)!important;border-radius:999px!important;margin:0!important;padding:5px 12px!important;background:var(--pro-card)!important;font-size:.8rem!important}
 }
 .pro-wg-tog{display:none}
 @media (max-width:899px){
@@ -129,5 +145,7 @@ html.wg-on .pro-wg{background:rgba(255,255,255,.34)!important;backdrop-filter:bl
 html.wg-on:not(.theme-light) .pro-wg{background:rgba(18,28,52,.36)!important;border-color:rgba(160,190,255,.22)!important;box-shadow:0 16px 36px rgba(0,0,0,.4)!important}
 html.wg-on .pro-wg-tog{background:rgba(255,255,255,.5)!important}
 html.wg-on:not(.theme-light) .pro-wg-tog{background:rgba(18,28,52,.5)!important}
+@media print{html.wg-on .pro-toc{display:none!important}html.wg-on .rg-panel.pro-rules{display:block!important}}
+html.wg-on .pro-toc a{color:inherit;opacity:.85}
 /* Thème classique : libellés des boutons du haut masqués comme dans le style institutionnel */
 html.wg-on header #ft-tts span:not(.sr-only),html.wg-on header #ft-pi-btn span:not(.sr-only){display:none!important}

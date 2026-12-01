@@ -21,6 +21,7 @@
     ];
     return E.sort((a, b) => (a.d ? +a.d : 9e15) - (b.d ? +b.d : 9e15));
   }
+  window.ftEcheancesList = () => events();
   function echHtml() {
     const now = new Date(), list = events();
     const firstNext = list.find(e => e.d && e.d > now);

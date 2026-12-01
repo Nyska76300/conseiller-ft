@@ -24,10 +24,10 @@
       upd();
     });
   }
-  /* 8. Repères : premier bloc ouvert, clic sur tous les écrans */
+  /* 8. Repères : blocs repliés au départ, clic sur tous les écrans */
   function reps() {
     const r = document.querySelector('#view-home .fh-rep'); if (!r || r.dataset.frOpen) return;
-    r.dataset.frOpen = '1'; const g = r.querySelector('.fh-rg'); if (g) g.classList.add('open');
+    r.dataset.frOpen = '1'; /* tous les blocs restent repliés : les repères sont aussi dans la barre de widgets */
   }
   document.addEventListener('click', e => {
     const h = e.target.closest && e.target.closest('#view-home .fh-rep .fh-rg > h3');
