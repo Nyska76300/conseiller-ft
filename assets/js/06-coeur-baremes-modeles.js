@@ -623,7 +623,7 @@
         conditions: "Moins de 88 jours travaillés ou 610 heures sur l’emploi quitté : la démission ne fait pas obstacle, le reliquat reprend. À partir de 88 jours ou 610 heures : la démission bloque la reprise ou la poursuite des droits. Pas d’effet non plus si l’emploi quitté a duré moins de 6 jours travaillés ou représentait moins de 17 heures par semaine, ou si la personne a l’âge de la retraite à taux plein.",
         justificatifs: ["Attestation employeur de l’emploi quitté (jours et heures travaillés)", "Contrat de travail (durée hebdomadaire)"],
         delais: "La reprise du reliquat est possible tant que le délai de déchéance n’est pas dépassé (durée des droits + 3 ans).",
-        vigilance: "Activité conservée : la démission d’une activité exercée en même temps que l’indemnisation ne peut pas être opposée plus tard et n’empêche pas la révision des droits après la perte d’une autre activité."
+        vigilance: "Activité conservée : la démission d’une activité exercée en même temps que l’indemnisation ne peut pas être opposée plus tard et n’empêche pas la révision des droits après la perte d’une autre activité. Droit d’option possible (art. 26 § 3) avec 130 jours ou 910 heures (108 jours ou 758 heures pour les primo-entrants) si le reliquat est de 20 € par jour ou moins, ou si le nouveau droit est supérieur d’au moins 30 % : demande écrite sous 21 jours, irrévocable."
       },
       {
         id: "reprise_apres_demission_radiation",
@@ -676,6 +676,71 @@
         justificatifs: ["Courrier de prise d’acte", "Jugement du conseil de prud’hommes (ou de la cour d’appel)", "Attestation employeur rectifiée le cas échéant"],
         delais: "Demande d’allocation à déposer après le jugement ; attention au délai de forclusion de 12 mois, qui peut être prolongé par la procédure.",
         vigilance: "Si les faits relèvent d’un cas légitime (salaires impayés avec ordonnance de référé, acte délictueux avec plainte), orienter d’abord vers ce cas, plus rapide."
+      },
+      {
+        id: "mobilite_volontaire_securisee",
+        title: "Mobilité volontaire sécurisée : non-retour ou fin du nouvel emploi",
+        category: "Non légitime & cas particuliers",
+        summary: "Le salarié est en période de mobilité volontaire sécurisée chez un autre employeur (art. L. 1222-12 du Code du travail).",
+        tag: "Art. 6 § 1",
+        badgeColor: "bg-amber-500/10 text-amber-300 border-amber-500/20",
+        icon: "arrow-left-right",
+        conditions: "Si le contrat chez le nouvel employeur prend fin pendant la période de mobilité pour un motif de l’article 2 (licenciement, fin de CDD, rupture conventionnelle, démission légitime…), l’ARE peut être versée. Le choix de ne pas revenir chez l’employeur d’origine équivaut à une démission de cet emploi : il n’ouvre pas de droit à lui seul.",
+        justificatifs: ["Avenant de mobilité volontaire sécurisée", "Attestation employeur du nouvel emploi (motif de fin)", "Le cas échéant, écrit de non-retour chez l’employeur d’origine"],
+        delais: "La période d’emploi suspendue compte pour la durée et le salaire de référence, mais pas pour la condition d’affiliation.",
+        vigilance: "Vérifier le motif de fin du contrat chez le nouvel employeur : c’est lui qui décide de l’ouverture des droits."
+      },
+      {
+        id: "disponibilite_conge",
+        title: "Fin de contrat pendant une disponibilité ou un congé (agents publics, suspensions)",
+        category: "Non légitime & cas particuliers",
+        summary: "Un fonctionnaire en disponibilité ou un salarié en congé (suspension du contrat) perd l’emploi occupé pendant cette période.",
+        tag: "Art. 6 § 2, 25 § 4 b) et 26 § 4",
+        badgeColor: "bg-amber-500/10 text-amber-300 border-amber-500/20",
+        icon: "building",
+        conditions: "L’ARE est possible si l’emploi occupé pendant la disponibilité ou le congé prend fin pour un motif de l’article 2, et si la personne n’a pas été réintégrée (attestation écrite de l’administration ou de l’employeur). Le versement s’arrête en cas de réintégration, de refus ou d’absence de demande de réintégration, de renouvellement de la disponibilité ou du congé, ou de démission auprès de l’administration ou de l’employeur d’origine.",
+        justificatifs: ["Arrêté de disponibilité ou accord de congé", "Attestation de non-réintégration", "Attestation employeur de l’emploi perdu"],
+        delais: "Après un arrêt pour démission ou non-réintégration : reprise du reliquat possible avec au moins 65 jours travaillés ou 455 heures après cet événement.",
+        vigilance: "Seuls les emplois relevant de l’assurance chômage pendant la période sont pris en compte."
+      },
+      {
+        id: "refus_deux_cdi",
+        title: "Fin de CDD ou de mission après deux refus de CDI",
+        category: "Non légitime & cas particuliers",
+        summary: "Le salarié a refusé deux propositions de CDI à l’issue d’un CDD ou d’une mission dans les 12 mois : la fin de contrat n’est pas considérée comme involontaire.",
+        tag: "Art. 2 § 1",
+        badgeColor: "bg-rose-500/10 text-rose-300 border-rose-500/20",
+        icon: "ban",
+        conditions: "Exclusion si deux CDI ont été refusés dans les 12 mois précédant la fin du dernier contrat, après un CDD ou une mission (art. L. 1243-11-1 et L. 1251-33-1 du Code du travail). Elle ne s’applique pas si la personne a travaillé en CDI sur cette même période, ou si la dernière proposition ne correspondait pas au contrat d’engagement (art. L. 5411-6) établi avant le refus.",
+        justificatifs: ["Notifications de refus transmises par l’employeur à France Travail", "Contrat d’engagement (projet personnalisé) et sa date"],
+        delais: "Période observée : 12 mois avant la fin du dernier contrat.",
+        vigilance: "Contrôler la date du contrat d’engagement : un refus antérieur à sa signature, ou une offre non conforme, ne compte pas."
+      },
+      {
+        id: "rupture_conventionnelle",
+        title: "Rupture conventionnelle ou rupture d’un commun accord",
+        category: "Licenciements & Ruptures",
+        summary: "Rupture négociée entre l’employeur et le salarié (individuelle, ou d’un commun accord prévue par le Code du travail, par exemple la rupture conventionnelle collective).",
+        tag: "Perte involontaire – Art. 2 § 3",
+        badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+        icon: "handshake",
+        conditions: "Assimilée à une perte involontaire d’emploi : l’ARE peut être ouverte si les autres conditions sont remplies. La rupture conventionnelle individuelle doit être homologuée.",
+        justificatifs: ["Convention de rupture et homologation", "Attestation employeur"],
+        delais: "Différé spécifique calculé sur l’indemnité supra-légale, en plus des congés payés et des 7 jours d’attente.",
+        vigilance: "Voir le simulateur Rupture conventionnelle pour les plafonds de durée en vigueur (fins de contrat à compter du 01/09/2026)."
+      },
+      {
+        id: "fin_cdd_mission",
+        title: "Fin de CDD ou de mission d’intérim",
+        category: "Licenciements & Ruptures",
+        summary: "Arrivée du terme d’un CDD ou d’une mission, ou rupture anticipée à l’initiative de l’employeur.",
+        tag: "Perte involontaire – Art. 2 § 1",
+        badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+        icon: "calendar-check",
+        conditions: "La fin du contrat à son terme, ou sa rupture anticipée par l’employeur, est une perte involontaire d’emploi. Exception : deux refus de CDI dans les 12 mois (voir la fiche dédiée).",
+        justificatifs: ["Contrat de travail ou de mission", "Attestation employeur"],
+        delais: "Inscription et demande dans les 12 mois suivant la fin du contrat (forclusion).",
+        vigilance: "Une rupture anticipée à l’initiative du salarié est au contraire un départ volontaire (voir « Rupture anticipée d’un CDD par le salarié »)."
       }
     ];
 

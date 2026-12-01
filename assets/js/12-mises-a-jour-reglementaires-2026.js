@@ -7,7 +7,7 @@
   try {
     const m = DEMISSION_MOTIFS.find(x => x.id === 'reconversion_transitions_pro');
     if (m) {
-      m.vigilance = m.vigilance + ' Contrôle : France Travail vérifie la mise en œuvre du projet dans les 6 mois suivant l’ouverture des droits ; sans motif valable, suspension de 4 mois. Le CEP doit être assuré par un organisme agréé (Apec, Cap emploi…), pas par France Travail ni la mission locale.';
+      m.vigilance = m.vigilance + ' Contrôle : France Travail vérifie la mise en œuvre du projet dans les 6 mois suivant l’ouverture des droits ; sans motif valable, suspension de 4 mois. Si la condition de 1 300 jours manque, elle peut être remplie grâce à une démission antérieure intervenue après une demande de CEP (art. 8 du règlement). Le CEP doit être assuré par un organisme agréé (Apec, Cap emploi…), pas par France Travail ni la mission locale.';
     }
     if (!DEMISSION_MOTIFS.some(x => x.id === 'abandon_poste')) {
       DEMISSION_MOTIFS.push({
