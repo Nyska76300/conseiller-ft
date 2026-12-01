@@ -2028,4 +2028,12 @@ html.theme-light:not(.ui-pro) .hub-bar .hub-tab.is-on{background:var(--tc,#1da27
 .dmq-fa [data-skip]{color:#0c9960}
 .dmq-dates{background:rgba(12,153,96,.08)}
 html.theme-light .dmq-form input{border-color:#ccd6d3}
+#pro-wg-ed .pro-hb-r.drop{outline:2px dashed #0c9960}
+.wg-form{border:1px solid rgba(12,153,96,.3);background:rgba(12,153,96,.06)}
+.wg-form>summary{color:#0c9960}
+.wg-form input:not([type=checkbox]){border:1px solid rgba(149,165,160,.45)}
+.wg-sw button{background:var(--sw)}
+.wg-sw button.on{box-shadow:0 0 0 2px var(--sw)}
+.wg-fa button{border:1px solid rgba(149,165,160,.4)}
+.wg-fa .pri{background:#0c9960;border-color:#0c9960}
 html:not(.theme-light){background:radial-gradient(1100px 760px at 92% 110%,rgba(48,166,127,0.26),transparent 62%),radial-gradient(900px 600px at 0% -10%,rgba(57,198,151,0.1),transparent 60%),linear-gradient(150deg,#030a08 0%,#071812 35%,#0b281e 70%,#123f30 100%) fixed!important}

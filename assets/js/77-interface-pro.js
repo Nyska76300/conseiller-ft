@@ -519,7 +519,19 @@
   const wgSave = v => { try { (typeof safeLS !== 'undefined' ? safeLS : localStorage).setItem('ft_wg', JSON.stringify(v)); } catch (e) {} wgRender(); };
   const svgOf = inner => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
   const toolLabel = id => { const b = document.querySelector('#burger-tabs-list button[onclick="switchNavTab(\'' + id + '\')"]'); if (b) { const t = b.querySelector('.text-xs'); const v = ((t ? t.textContent : b.textContent) || '').replace(/\s*(Nouveau|Mis à jour)\s*$/, '').trim(); if (v) return v; } try { const t = NAV_TABS_CONFIG.find(x => String(x.id) === id); return t ? t.name : id; } catch (e) { return id; } };
+  /* Liens personnels et réglages (nom, couleur) de chaque widget, comme les liens utiles */
+  const WGC = ['#0a84ff', '#30b0c7', '#34c759', '#ff9500', '#ff3b30', '#ff2d55', '#af52de', '#5e5ce6', '#a2845e', '#8e8e93'];
+  const jget = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
+  const jset = (k, v) => { try { (typeof safeLS !== 'undefined' ? safeLS : localStorage).setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const LINK_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+  const initials = t => { const w = String(t || '?').trim().split(/\s+/); return esc(((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase()); };
   function wgMeta(key) {
+    const m = wgMeta0(key); if (!m) return null;
+    const o = jget('ft_wg_over')[key]; if (o) { if (o.t) m.t = o.t; if (o.c) m.c = o.c; }
+    return m;
+  }
+  function wgMeta0(key) {
+    if (String(key).indexOf('lnk:') === 0) { const L = jget('ft_wg_lnk')[key.slice(4)]; if (!L) return null; return { k: key, t: L.t, c: L.c || '#0a84ff', u: L.u, ic: L.ini ? '<b class="wg-ini">' + initials(L.t) + '</b>' : LINK_SVG }; }
     if (String(key).indexOf('tool:') === 0) { const id = key.slice(5); const hh = window.ftHubOf ? window.ftHubOf(id) : null; return { k: key, t: toolLabel(id), c: TOOLC[id] || (hh && GC[hh.id]) || '#0a84ff', ic: toolIcon(id) || svgOf(WGI.gear) }; }
     const w = WG.find(x => x[0] === key); if (!w) return null;
     return { k: key, t: w[1], c: w[3], ic: w[2] ? sg(w[2], 18) : svgOf(WGI[key]) };
@@ -530,6 +542,7 @@
     bar.innerHTML = list.map(m => '<button type="button" data-w="' + esc(m.k) + '" title="' + esc(m.t) + '" aria-label="' + esc(m.t) + '">' + ic(m.ic, m.c, 'wg-ic') + '</button>').join('') +
       '<button type="button" class="wg-edit" data-w="__edit" title="Personnaliser la barre" aria-label="Personnaliser la barre">' + svgOf(WGI.gear) + '</button>';
   }
+  let editK = null;
   function wgEdit() {
     let w = document.getElementById('pro-wg-ed');
     if (!w) {
@@ -539,19 +552,49 @@
         if (t === w || t.closest('[data-e="x"]')) { w.hidden = true; return; }
         if (t.closest('[data-e="reset"]')) { try { localStorage.removeItem('ft_wg'); } catch (er) {} wgRender(); draw(); return; }
         const mv = t.closest('[data-mv]'); if (mv) { const i = +mv.dataset.i, j = i + (+mv.dataset.mv); if (j < 0 || j >= cfg.length) return; [cfg[i], cfg[j]] = [cfg[j], cfg[i]]; wgSave(cfg); draw(); return; }
-        const rm = t.closest('[data-rm]'); if (rm) { cfg.splice(+rm.dataset.rm, 1); wgSave(cfg); draw(); return; }
+        const rm = t.closest('[data-rm]'); if (rm) { const k = cfg[+rm.dataset.rm]; cfg.splice(+rm.dataset.rm, 1); if (k && k.indexOf('lnk:') === 0) { const L = jget('ft_wg_lnk'); delete L[k.slice(4)]; jset('ft_wg_lnk', L); } wgSave(cfg); draw(); return; }
+        const ed = t.closest('[data-ed]'); if (ed) { editK = editK === ed.dataset.ed ? null : ed.dataset.ed; draw(); return; }
+        const sw = t.closest('[data-sw]'); if (sw) { const f = sw.closest('.wg-form'); f.querySelectorAll('[data-sw]').forEach(x => x.classList.toggle('on', x === sw)); f.dataset.c = sw.dataset.sw; return; }
+        if (t.closest('[data-e="save"]')) { const f = t.closest('.wg-form'), ov = jget('ft_wg_over'), nm = f.querySelector('[name=t]').value.trim();
+          if (editK.indexOf('lnk:') === 0) { const L = jget('ft_wg_lnk'), id = editK.slice(4), u = f.querySelector('[name=u]').value.trim(); if (L[id]) { if (nm) L[id].t = nm; if (/^https?:\/\//i.test(u)) L[id].u = u; L[id].c = f.dataset.c || L[id].c; L[id].ini = f.querySelector('[name=ini]').checked; jset('ft_wg_lnk', L); } }
+          else { ov[editK] = { t: nm || undefined, c: f.dataset.c || undefined }; jset('ft_wg_over', ov); }
+          editK = null; wgRender(); draw(); return; }
+        if (t.closest('[data-e="def"]')) { const ov = jget('ft_wg_over'); delete ov[editK]; jset('ft_wg_over', ov); editK = null; wgRender(); draw(); return; }
+        if (t.closest('[data-e="addl"]')) { const f = t.closest('.wg-form'), nm = f.querySelector('[name=t]').value.trim(); let u = f.querySelector('[name=u]').value.trim();
+          if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+          if (!nm || !/^https:\/\/[^\s.]+\.[^\s]+$/i.test(u)) { const er = f.querySelector('.wg-err'); if (er) er.textContent = 'Indiquez un nom et une adresse web valide (https://…).'; return; }
+          const L = jget('ft_wg_lnk'), id = Date.now().toString(36); L[id] = { t: nm, u: u, c: f.dataset.c || '#0a84ff', ini: f.querySelector('[name=ini]').checked }; jset('ft_wg_lnk', L);
+          cfg.push('lnk:' + id); wgSave(cfg); draw(); return; }
         const ad = t.closest('[data-add]'); if (ad) { if (!cfg.includes(ad.dataset.add)) cfg.push(ad.dataset.add); wgSave(cfg); draw(); return; }
       });
       w.addEventListener('change', e => { const sel = e.target.closest('#pro-wg-tool'); if (sel && sel.value) { const cfg = wgCfg(); const k = 'tool:' + sel.value; if (!cfg.includes(k)) cfg.push(k); wgSave(cfg); draw(); } });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !w.hidden) w.hidden = true; });
+      /* glisser-déposer pour réordonner */
+      let dragI = null;
+      w.addEventListener('dragstart', e => { const r = e.target.closest('[data-di]'); if (!r) return; dragI = +r.dataset.di; r.classList.add('drag'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(dragI)); } catch (er) {} });
+      w.addEventListener('dragover', e => { if (dragI == null) return; const r = e.target.closest('[data-di]'); if (r) { e.preventDefault(); w.querySelectorAll('.drop').forEach(x => x.classList.remove('drop')); r.classList.add('drop'); } });
+      w.addEventListener('drop', e => { const r = e.target.closest('[data-di]'); if (dragI == null || !r) return; e.preventDefault(); const cfg = wgCfg(), j = +r.dataset.di; const [x] = cfg.splice(dragI, 1); cfg.splice(j, 0, x); dragI = null; wgSave(cfg); draw(); });
+      w.addEventListener('dragend', () => { dragI = null; w.querySelectorAll('.drag,.drop').forEach(x => x.classList.remove('drag', 'drop')); });
+    }
+    const swatches = c => '<div class="wg-sw">' + WGC.map(x => '<button type="button" data-sw="' + x + '" class="' + (x === c ? 'on' : '') + '" style="--sw:' + x + '" aria-label="Couleur ' + x + '"></button>').join('') + '</div>';
+    function edForm(k) {
+      const m = wgMeta(k); if (!m) return ''; const isL = k.indexOf('lnk:') === 0, L = isL ? jget('ft_wg_lnk')[k.slice(4)] || {} : null;
+      return '<div class="wg-form" data-c="' + esc(m.c) + '"><b>Modifier « ' + esc(m.t) + ' »</b><label>Nom<input name="t" value="' + esc(m.t) + '" maxlength="40"></label>' +
+        (isL ? '<label>Adresse<input name="u" value="' + esc(L.u || '') + '" inputmode="url"></label><label class="wg-chk"><input type="checkbox" name="ini"' + (L.ini ? ' checked' : '') + '> Afficher les initiales au lieu de l’icône</label>' : '') +
+        '<span class="wg-lb">Couleur</span>' + swatches(m.c) +
+        '<div class="wg-fa"><button type="button" data-e="save" class="pri">Enregistrer</button>' + (isL ? '' : '<button type="button" data-e="def">Nom et couleur d’origine</button>') + '<button type="button" data-ed="' + esc(k) + '">Annuler</button></div></div>';
+    }
+    function linkForm() {
+      return '<details class="wg-form wg-newl" data-c="#0a84ff"><summary>+ Ajouter un lien personnel</summary><label>Nom<input name="t" maxlength="40" placeholder="ex. Intranet, Aude, Legifrance"></label><label>Adresse web<input name="u" inputmode="url" placeholder="https://…"></label><label class="wg-chk"><input type="checkbox" name="ini"> Afficher les initiales au lieu de l’icône</label><span class="wg-lb">Couleur</span>' + swatches('#0a84ff') +
+        '<p class="wg-err" role="alert"></p><div class="wg-fa"><button type="button" data-e="addl" class="pri">Ajouter à la barre</button></div></details>';
     }
     function draw() {
       const cfg = wgCfg();
       const tools = [...document.querySelectorAll('#burger-tabs-list button[onclick^="switchNavTab"]')].map(b => (/switchNavTab\('([^']+)'\)/.exec(b.getAttribute('onclick') || '') || [])[1]).filter(id => id && id !== 'home' && !cfg.includes('tool:' + id));
       const uniq = [...new Set(tools)].map(id => [id, toolLabel(id)]).sort((a, b) => a[1].localeCompare(b[1], 'fr'));
       w.innerHTML = '<div class="cvm-so-c"><div class="cvm-so-h"><h2 id="pro-wg-ed-t">Ma barre de widgets</h2><button type="button" data-e="x" aria-label="Fermer">×</button></div>' +
-        '<p>Choisissez les widgets de la barre de droite et leur ordre. Vous pouvez aussi y épingler n’importe quel outil.</p>' +
-        '<div class="pro-hb-l">' + (cfg.length ? cfg.map((k, i) => { const m = wgMeta(k); if (!m) return ''; return '<div class="pro-hb-r"><label>' + ic(m.ic, m.c, 'wg-ri') + ' ' + esc(m.t) + '</label><span><button type="button" data-mv="-1" data-i="' + i + '" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" data-mv="1" data-i="' + i + '" aria-label="Descendre"' + (i < cfg.length - 1 ? '' : ' disabled') + '>↓</button><button type="button" data-rm="' + i + '" aria-label="Retirer ' + esc(m.t) + '">✕</button></span></div>'; }).join('') : '<p class="wg-empty">Aucun widget : la barre n’affiche que le bouton de réglage.</p>') + '</div>' +
+        '<p>Choisissez les widgets, leur ordre (glisser-déposer ou flèches), leur nom et leur couleur. Vous pouvez aussi épingler un outil ou ajouter vos propres liens.</p>' +
+        '<div class="pro-hb-l">' + (cfg.length ? cfg.map((k, i) => { const m = wgMeta(k); if (!m) return ''; return '<div class="pro-hb-r" draggable="true" data-di="' + i + '"><label><span class="wg-grip" aria-hidden="true">⋮⋮</span>' + ic(m.ic, m.c, 'wg-ri') + ' ' + esc(m.t) + '</label><span><button type="button" data-ed="' + esc(k) + '" aria-label="Modifier ' + esc(m.t) + '">✎</button><button type="button" data-mv="-1" data-i="' + i + '" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" data-mv="1" data-i="' + i + '" aria-label="Descendre"' + (i < cfg.length - 1 ? '' : ' disabled') + '>↓</button><button type="button" data-rm="' + i + '" aria-label="Retirer ' + esc(m.t) + '">✕</button></span></div>'; }).join('') : '<p class="wg-empty">Aucun widget : la barre n’affiche que le bouton de réglage.</p>') + (editK ? edForm(editK) : '') + linkForm() + ('') + '</div>' +
         '<div class="wg-add"><b>Ajouter</b><div class="wg-chips">' + WG.filter(x => !cfg.includes(x[0])).map(x => '<button type="button" data-add="' + x[0] + '">+ ' + x[1] + '</button>').join('') + '</div>' +
         '<select id="pro-wg-tool" aria-label="Épingler un outil"><option value="">+ Épingler un outil…</option>' + uniq.map(([id, l]) => '<option value="' + esc(id) + '">' + esc(l) + '</option>').join('') + '</select></div>' +
         '<div class="cvm-so-a"><button type="button" data-e="reset">Barre d’origine</button><button type="button" data-e="x" class="pri">Terminé</button></div></div>';
@@ -604,6 +647,7 @@
       const b = e.target.closest('[data-w]'); if (!b) return; const k = b.dataset.w;
       if (k === '__edit') { wgClose(); wgEdit(); return; }
       if (k.indexOf('tool:') === 0) { wgClose(); try { switchNavTab(k.slice(5)); } catch (er) {} return; }
+      if (k.indexOf('lnk:') === 0) { wgClose(); const L = jget('ft_wg_lnk')[k.slice(4)]; if (L && L.u) window.open(L.u, '_blank', 'noopener'); return; }
       if (k === 'asst') { wgClose(); setTimeout(() => { if (window.ftAssistant) window.ftAssistant(); }, 0); return; }
       if (k === 'postit') { wgClose(); setTimeout(() => { if (window.ftPostIt) window.ftPostIt(true); }, 0); return; }
       if (k === 'jour') { wgClose(); try { switchNavTab('jour'); } catch (er) {} return; }
