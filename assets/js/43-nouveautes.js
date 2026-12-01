@@ -2,6 +2,7 @@
   /* Nouveautés : ajouter une entrée en haut de la liste à chaque mise à jour
      (v = même valeur que la balise ft-version). */
   var NEWS = [
+    { v: '2026-12-01.5', date: '01/12/2026', items: ['Démission : « Trouver le bon motif », quelques questions qui mènent au cas à privilégier (et aux cas à vérifier aussi).', 'Thème classique : barre de widgets à droite comme dans le style institutionnel ; la barre du haut ne garde plus les boutons repris par les widgets (Repères, calculatrice, dates).', 'Thème classique : noms des rubriques du menu plus grands et colorés comme les onglets.'] },
     { v: '2026-12-01.4', date: '01/12/2026', items: ['Démission : fiches rangées en 5 familles avec leur nombre (dont les 17 démissions légitimes numérotées de 1 à 17, avec la lettre du règlement) ; cas f) IAE et g) CUI séparés.', 'Correction : les boutons « Rédiger le mail CVM » et « Imprimer / PDF » ne se répètent plus quand on change d’onglet.'] },
     { v: '2026-12-01.3', date: '01/12/2026', items: ['Démission pendant l’indemnisation : les 3 cas de maintien des allocations sont détaillés (88 jours ou 610 heures, moins de 6 jours travaillés ou 8 jours calendaires, moins de 17 heures par semaine).'] },
     { v: '2026-12-01.2', date: '01/12/2026', items: [

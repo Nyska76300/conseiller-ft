@@ -781,7 +781,7 @@
       { id: 'home', name: 'Accueil', desc: 'Vue d\'ensemble des outils', icon: 'home', color: 'bg-blue-500/15 text-blue-400 border-blue-500/30', badge: 'Portail' },
       { id: 'cvm', name: 'CVM Direct', desc: 'Messagerie, modèles et variables dynamiques', icon: 'mail', color: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30', get badge() { return templates.length + ' modèles'; } },
       { id: 1, name: 'Conditions OD', desc: "Simulateur 6 conditions & calcul d'ARE", icon: 'clipboard-check', color: 'bg-blue-500/15 text-blue-400 border-blue-500/30', badge: '6 conditions' },
-      { id: 2, name: 'Démission', desc: '18 motifs légitimes & 3 voies post-démission', icon: 'scale', color: 'bg-purple-500/15 text-purple-400 border-purple-500/30', badge: '18 motifs' },
+      { id: 2, name: 'Démission', desc: '17 démissions légitimes, projet pro et voies de rattrapage', icon: 'scale', color: 'bg-purple-500/15 text-purple-400 border-purple-500/30', badge: '18 motifs' },
       { id: 3, name: 'ANS', desc: 'Création : ARCE 60% vs maintien mensuel', icon: 'calculator', color: 'bg-teal-500/15 text-teal-400 border-teal-500/30', badge: 'ARCE / Maintien' },
       { id: 4, name: 'CSP', desc: 'ASP à 75%, 21 jours & reclassement (IDR/Prime)', icon: 'shield', color: 'bg-amber-500/15 text-amber-400 border-amber-500/30', badge: 'ASP & IDR' },
       { id: 5, name: 'Complément ARE', desc: 'Règle des 70% et report de jours de droit', icon: 'trending-up', color: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', badge: 'Règle 70%' },

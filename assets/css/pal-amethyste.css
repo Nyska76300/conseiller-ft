@@ -1999,4 +1999,20 @@ html.theme-light .dm-card.sel{background:color-mix(in srgb,var(--dm) 8%,#fff)}
 html.theme-light .dm-card h4{color:#1a1125}
 html.theme-light .dm-card p{color:#595162}
 .dm-det-ref{background:var(--dm)}
+#burger-tabs-list .menu-sec>.menu-sec-h{--sc:#ac75ea;color:#f5f4f7;border-left:4px solid var(--sc);background:color-mix(in srgb,var(--sc) 14%,transparent)}
+#burger-tabs-list .menu-sec[data-hub="hub:ouverture"]>.menu-sec-h{--sc:#a897e1}
+#burger-tabs-list .menu-sec[data-hub="hub:calculs"]>.menu-sec-h{--sc:#8c29c8}
+#burger-tabs-list .menu-sec>.menu-sec-h[data-fold]:hover{background:color-mix(in srgb,var(--sc) 24%,transparent)}
+#burger-tabs-list .menu-sec>.menu-sec-h[data-fold]::after{border-color:var(--sc)}
+html.theme-light #burger-tabs-list .menu-sec>.menu-sec-h{color:#1a1125;background:color-mix(in srgb,var(--sc) 10%,#fff)}
+html.theme-light #burger-tabs-list .menu-sec>.menu-sec-h[data-fold]:hover{background:color-mix(in srgb,var(--sc) 18%,#fff)}
+.dm-quiz{border:1px solid rgba(159,103,247,.35);background:rgba(159,103,247,.08)}
+.dm-quiz>summary::after{border-right:2px solid #9f67f7;border-bottom:2px solid #9f67f7}
+.dmq-ic{background:linear-gradient(180deg,#b081f8,#7a2eeb)}
+.dmq-steps{color:#9f67f7}
+.dmq-opts button,.dmq-pick{border:1px solid rgba(166,159,173,.35)}
+.dmq-opts button:hover,.dmq-pick:hover{border-color:#9f67f7;background:rgba(159,103,247,.14)}
+.dmq-nav button{color:#9f67f7}
+html.theme-light .dm-quiz{background:#f7f4fa}
+html.theme-light .dmq-opts button,html.theme-light .dmq-pick{border-color:#e0dce4}
 html:not(.theme-light){background:radial-gradient(1100px 760px at 92% 110%,rgba(103,48,166,0.26),transparent 62%),radial-gradient(900px 600px at 0% -10%,rgba(123,57,198,0.1),transparent 60%),linear-gradient(150deg,#06030a 0%,#0f0718 35%,#190b28 70%,#27123f 100%) fixed!important}

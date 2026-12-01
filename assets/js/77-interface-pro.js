@@ -9,7 +9,9 @@
     { t: 'Style institutionnel', s: 'Interface claire et sobre (test)', kw: 'style interface institutionnel professionnel sobre clair', run: () => window.ftSetUi('pro') },
     { t: 'Thème classique', s: 'Revenir à l’apparence d’avant', kw: 'theme classique ancien style apparence sombre retour', run: () => window.ftSetUi('classic') }
   );
-  if (!H.classList.contains('ui-pro')) return;
+  /* Thème classique : seule la barre de widgets est reprise (classe wg-on), le reste est réservé au style institutionnel */
+  const PRO = H.classList.contains('ui-pro');
+  if (!PRO) H.classList.add('wg-on');
 
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const SHORT = { 'hub:fin': 'Fin de droits', 'hub:situations': 'Situations', 'hub:calculs': 'Références' };
@@ -23,7 +25,7 @@
     const T = TABS();
     document.querySelectorAll('#ft-ptabs [data-pt]').forEach(b => { const x = T.find(t => t[0] === b.dataset.pt); const sp = b.querySelector('.pt-l'); if (x && sp && sp.textContent !== x[1]) sp.textContent = x[1]; });
   }
-  if (typeof window.ftApplyLabels === 'function') { const _l = window.ftApplyLabels; window.ftApplyLabels = function () { const r = _l.apply(this, arguments); try { relabel(); } catch (e) {} return r; }; }
+  if (PRO && typeof window.ftApplyLabels === 'function') { const _l = window.ftApplyLabels; window.ftApplyLabels = function () { const r = _l.apply(this, arguments); try { relabel(); } catch (e) {} return r; }; }
   const cur = () => { try { return String(activeNavTab); } catch (e) { return 'home'; } };
   function activeKey() {
     const t = cur(); if (t.indexOf('hub:') === 0) return t;
@@ -265,8 +267,8 @@
     }
     draw();
   };
-  (window.FT_ACCT_ITEMS = window.FT_ACCT_ITEMS || []).push({ t: 'Organiser la barre du haut', anon: true, run: () => window.ftHeaderEdit() });
-  (window.FT_ACTIONS = window.FT_ACTIONS || []).push({ t: 'Organiser la barre du haut', s: 'Ordre et affichage des boutons', kw: 'barre haut boutons ordre deplacer organiser en-tete', run: () => window.ftHeaderEdit() });
+  if (PRO) (window.FT_ACCT_ITEMS = window.FT_ACCT_ITEMS || []).push({ t: 'Organiser la barre du haut', anon: true, run: () => window.ftHeaderEdit() });
+  if (PRO) (window.FT_ACTIONS = window.FT_ACTIONS || []).push({ t: 'Organiser la barre du haut', s: 'Ordre et affichage des boutons', kw: 'barre haut boutons ordre deplacer organiser en-tete', run: () => window.ftHeaderEdit() });
   function mark() {
     const k = activeKey();
     document.querySelectorAll('#ft-ptabs [data-pt]').forEach(b => { const on = b.dataset.pt === k; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -323,7 +325,7 @@
       p.classList.add('pro-rules'); p.prepend(n);
     });
   }
-  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.rg-tab')) setTimeout(() => { rulesToc(); iosify(); }, 60); });
+  if (PRO) document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.rg-tab')) setTimeout(() => { rulesToc(); iosify(); }, 60); });
 
   /* ---------- Impression : en-tête sobre ---------- */
   function printHead() {
@@ -331,7 +333,7 @@
     const h = document.createElement('div'); h.id = 'pro-print-h';
     document.body.prepend(h);
   }
-  window.addEventListener('beforeprint', () => {
+  if (PRO) window.addEventListener('beforeprint', () => {
     printHead();
     const h = document.getElementById('pro-print-h'); let t = '';
     try { t = (NAV_TABS_CONFIG.find(x => String(x.id) === String(activeNavTab)) || {}).name || ''; } catch (e) {}
@@ -493,9 +495,9 @@
     if (b) b.textContent = ':' + p(d.getSeconds());
     if (c) { const t = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); c.textContent = t.charAt(0).toUpperCase() + t.slice(1); }
   }
-  setInterval(() => { if (cur() === 'home') phTick(); }, 1000);
+  if (PRO) setInterval(() => { if (cur() === 'home') phTick(); }, 1000);
   /* les cartes de l'accueil se redessinent (synchronisation du compte…) : on réapplique les couleurs */
-  (function () { const vh = document.getElementById('view-home'); if (!vh || !window.MutationObserver) return; let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { try { home(); } catch (e) {} }, 60); }).observe(vh, { childList: true, subtree: true }); })();
+  (function () { const vh = document.getElementById('view-home'); if (!PRO || !vh || !window.MutationObserver) return; let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { try { home(); } catch (e) {} }, 60); }).observe(vh, { childList: true, subtree: true }); })();
   /* ---------- Barre de widgets à droite, centrée : favoris, plus utilisés, calculatrice, dates, repères ---------- */
   /* Catalogue des widgets ; chaque conseiller choisit les siens et leur ordre (clé ft_wg, synchronisée avec le compte) */
   const WG = [['asst', 'Assistant', null, '#5e5ce6'], ['mf', 'Mails favoris', 'mail', '#0a84ff'], ['tf', 'Outils favoris', 'star', '#ff9f0a'], ['top', 'Plus utilisés', 'trend', '#34c759'], ['calc', 'Calculatrice', null, '#30b84f'], ['dates', 'Dates', null, '#5e5ce6'], ['rep', 'Repères', null, '#ff7a00'], ['postit', 'Post-it', null, '#f5b800'], ['jour', 'Ma journée', null, '#ff3b30'], ['sit', 'Que faire si…', null, '#af52de'], ['tts', 'Interprète vocal', null, '#af52de'], ['theme', 'Clair / sombre', null, '#5e5ce6'], ['synth', 'Synthèse d’entretien', null, '#30b0c7']];
@@ -639,6 +641,13 @@
   function wgClose() { const p = document.getElementById('pro-wg-pan'); if (p) p.classList.remove('on'); document.querySelectorAll('#pro-wg [data-w]').forEach(b => b.classList.remove('on')); wOpen = null; }
   window.ftWidget = k => { wgBuild(); wgOpen(k); };
   function after() { try { wgBuild(); foot(); home(); simLayout(); rulesToc(); iosify(); syncHubBars(); hubIcons(); } catch (e) { console.warn(e); } }
+  if (!PRO) {
+    /* thème classique : barre de widgets, et la barre du haut perd les boutons repris par les widgets */
+    const go = () => { try { wgBuild(); } catch (e) { console.warn(e); } };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    setTimeout(go, 1300);
+    return;
+  }
   if (typeof switchNavTab === 'function') {
     const _s = switchNavTab;
     switchNavTab = function () { const r = _s.apply(this, arguments); try { mark(); close(); setTimeout(after, 250); } catch (e) {} return r; };

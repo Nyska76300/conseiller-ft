@@ -25,6 +25,8 @@ jobs:
         run: python tools/version.py
       - name: Vérifier les thèmes de couleurs
         run: python tools/palettes.py --check
+      - name: Vérifier les widgets du thème classique
+        run: python tools/widgets_classique.py --check
       - name: Lancer les tests (calculs, outils, affichage)
         run: python tools/regression.py
       - name: Relire les modèles de mails (champs, fautes, liens)

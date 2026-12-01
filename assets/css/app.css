@@ -2405,3 +2405,33 @@ html.theme-light .dm-card.sel{background:color-mix(in srgb,var(--dm) 8%,#fff)}
 html.theme-light .dm-card h4{color:#0f172a}html.theme-light .dm-card p{color:#475569}
 .dm-det-ref{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;background:var(--dm);color:#fff;font-size:.76rem;font-weight:800}
 .dm-empty{grid-column:1/-1;padding:24px;text-align:center;font-size:.85rem;opacity:.8}.dm-empty button{margin-left:6px;text-decoration:underline}
+/* Menu (thème classique) : noms de rubriques lisibles, colorés comme les onglets */
+#burger-tabs-list .menu-sec>.menu-sec-h{--sc:#5b8def;font-size:.86rem;font-weight:750;letter-spacing:0;text-transform:none;color:#f1f5f9;padding:9px 10px 9px 12px;margin:4px 0 2px;border-radius:10px;border-left:4px solid var(--sc);background:color-mix(in srgb,var(--sc) 14%,transparent)}
+#burger-tabs-list .menu-sec[data-hub="hub:ouverture"]>.menu-sec-h{--sc:#30b0c7}
+#burger-tabs-list .menu-sec[data-hub="hub:ans"]>.menu-sec-h{--sc:#34c759}
+#burger-tabs-list .menu-sec[data-hub="hub:fin"]>.menu-sec-h{--sc:#ff375f}
+#burger-tabs-list .menu-sec[data-hub="hub:situations"]>.menu-sec-h{--sc:#ff9500}
+#burger-tabs-list .menu-sec[data-hub="hub:calculs"]>.menu-sec-h{--sc:#5e5ce6}
+#burger-tabs-list .menu-sec>.menu-sec-h[data-fold]:hover{background:color-mix(in srgb,var(--sc) 24%,transparent)}
+#burger-tabs-list .menu-sec>.menu-sec-h[data-fold]::after{border-color:var(--sc)}
+html.theme-light #burger-tabs-list .menu-sec>.menu-sec-h{color:#0f172a;background:color-mix(in srgb,var(--sc) 10%,#fff)}
+html.theme-light #burger-tabs-list .menu-sec>.menu-sec-h[data-fold]:hover{background:color-mix(in srgb,var(--sc) 18%,#fff)}
+/* Démission : questions pour trouver le motif */
+.dm-quiz{margin:4px 0 12px;border-radius:14px;border:1px solid rgba(10,132,255,.35);background:rgba(10,132,255,.08)}
+.dm-quiz>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer}
+.dm-quiz>summary::-webkit-details-marker{display:none}
+.dm-quiz>summary::after{content:'';margin-left:auto;width:9px;height:9px;border-right:2px solid #0a84ff;border-bottom:2px solid #0a84ff;transform:rotate(45deg)}
+.dm-quiz[open]>summary::after{transform:rotate(-135deg)}
+.dm-quiz summary>span:nth-child(2){display:flex;flex-direction:column}.dm-quiz summary b{font-size:.92rem}.dm-quiz summary small{font-size:.76rem;opacity:.75}
+.dmq-ic{flex:none;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#3d9bff,#0a6fe0);color:#fff;font-weight:800}
+#dm-quiz-body{padding:2px 14px 14px}
+.dmq-steps{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#0a84ff;margin-bottom:4px}
+.dmq-q{font-size:.95rem;font-weight:700;margin:0 0 6px}.dmq-h{font-size:.78rem;opacity:.8;margin:0 0 8px}
+.dmq-opts{display:flex;flex-direction:column;gap:6px}
+.dmq-opts button,.dmq-pick{text-align:left;padding:9px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.06);font-size:.84rem;font-weight:600;cursor:pointer;color:inherit}
+.dmq-opts button:hover,.dmq-pick:hover{border-color:#0a84ff;background:rgba(10,132,255,.14)}
+.dmq-res>b{display:block;font-size:.95rem;margin-bottom:4px}.dmq-res p{font-size:.82rem;margin:0 0 8px;opacity:.85}
+.dmq-pick{display:block;width:100%;margin-bottom:6px;border-left:4px solid #16a34a}.dmq-pick.alt{border-left-color:#f59e0b}
+.dmq-pick small{display:block;font-size:.7rem;font-weight:700;color:#16a34a;text-transform:uppercase}.dmq-pick.alt small{color:#b45309}
+.dmq-nav{display:flex;gap:14px;margin-top:10px}.dmq-nav button{font-size:.8rem;font-weight:600;color:#0a84ff;background:none;border:0;cursor:pointer;padding:0}
+html.theme-light .dm-quiz{background:#f0f6ff}html.theme-light .dmq-opts button,html.theme-light .dmq-pick{background:#fff;border-color:#d5deeb}

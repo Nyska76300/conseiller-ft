@@ -102,3 +102,118 @@
     try { window.renderDemissionCategories(); window.renderDemissionBubbles(); } catch (e) {}
   }
 })();
+
+/* ================= Démission : questions pour trouver le motif à privilégier ================= */
+(function () {
+  'use strict';
+  if (typeof DEMISSION_MOTIFS === 'undefined') return;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const R = (ids, note) => ({ res: ids, note: note || '' });
+  /* Arbre de décision : chaque réponse mène à une autre question ou à une ou plusieurs fiches */
+  const T = {
+    start: { q: 'La personne était-elle déjà indemnisée (ARE en cours) quand elle a quitté cet emploi ?', o: [
+      ['Oui, elle était indemnisée', 'indem'], ['Non', 'qui'], ['Je ne sais pas', 'qui']] },
+    indem: { q: 'L’emploi quitté remplit-il l’une de ces conditions ?', h: 'Moins de 88 jours ou 610 heures travaillés depuis l’ouverture des droits, contrat de moins de 6 jours travaillés (8 jours calendaires) ou de moins de 17 heures par semaine.', o: [
+      ['Oui, au moins une', R(['demission_pendant_indemnisation'], 'L’indemnisation est maintenue : la démission ne fait pas obstacle.')],
+      ['Non, aucune', 'qui']] },
+    qui: { q: 'Qui a mis fin au contrat ?', o: [
+      ['Le salarié (démission, rupture de son essai, rupture anticipée de son CDD)', 'type'],
+      ['L’employeur (licenciement, fin de CDD, rupture de l’essai par l’employeur)', R(['fin_cdd_mission', 'licenciement_personnel_simple', 'licenciement_eco'], 'Perte involontaire : ce n’est pas une démission.')],
+      ['D’un commun accord (rupture conventionnelle)', R(['rupture_conventionnelle'])],
+      ['Absence non justifiée (abandon de poste)', R(['abandon_poste'])],
+      ['Le salarié reproche des manquements à l’employeur (prise d’acte, juge saisi)', R(['prise_acte_resiliation', 'non_paiement_salaires', 'actes_delictueux'], 'Vérifier d’abord si un cas légitime s’applique (salaires impayés, acte délictueux).')]] },
+    type: { q: 'Comment le contrat a-t-il pris fin ?', o: [
+      ['Démission d’un CDI', 'raison'], ['Rupture de la période d’essai par le salarié', 'essai'], ['Rupture anticipée d’un CDD par le salarié', 'essai'],
+      ['Démission d’un contrat d’insertion (IAE ou CUI)', 'insertion']] },
+    essai: { q: 'Cet emploi avait-il été repris après une perte involontaire (licenciement, rupture conventionnelle, fin de CDD) sans inscription entre les deux, et quitté dans les 65 premiers jours travaillés ?', o: [
+      ['Oui', R(['clause_sauvegarde_65j'], 'Démission légitime (cas k).')], ['Non', 'raison']] },
+    insertion: { q: 'De quel contrat s’agit-il ?', o: [
+      ['Contrat de l’IAE (chantier ou entreprise d’insertion, association intermédiaire, ETTI)', R(['contrat_insertion_iae'], 'Légitime pour tout nouvel emploi ou une formation (cas f).')],
+      ['CUI-CIE ou CUI-CAE', 'cui']] },
+    cui: { q: 'Le départ du CUI est-il pour un CDI, un CDD d’au moins 6 mois ou une formation qualifiante ?', o: [
+      ['Oui', R(['contrat_insertion_cui'], 'Démission légitime (cas g).')], ['Non', 'raison']] },
+    raison: { q: 'Quelle est la raison principale du départ ?', o: [
+      ['Un déménagement', 'demenag'], ['Un problème avec l’employeur ou au travail', 'pb'], ['Un nouvel emploi, une formation ou un projet', 'projet'],
+      ['Raisons de santé', R(['demission_ordinaire', 'licenciement_inaptitude'], 'Démission non légitime. Pour l’avenir : orienter vers le médecin du travail (inaptitude) plutôt que la démission.')],
+      ['Convenance personnelle ou autre', 'apres']] },
+    demenag: { q: 'Pourquoi ce déménagement ?', o: [
+      ['Suivre son conjoint (marié, pacsé ou concubin) qui part pour un nouvel emploi', R(['suivi_conjoint'], 'Cas c). Inscription à l’agence du nouveau domicile.')],
+      ['Mariage ou PACS (moins de 2 mois entre la fin du contrat et l’union)', R(['mariage_pacs'], 'Cas d).')],
+      ['Violences conjugales (plainte déposée)', R(['violences_conjugales'], 'Cas j).')],
+      ['Moins de 18 ans, suit ses parents', R(['mineur_parents'], 'Cas a).')],
+      ['Majeur protégé, suit son tuteur ou curateur', R(['majeur_protege'], 'Cas b).')],
+      ['Enfant handicapé admis dans une structure éloignée', R(['enfant_handicape'], 'Cas e).')],
+      ['Autre raison (achat, rapprochement familial…)', 'apres']] },
+    pb: { q: 'De quel problème s’agit-il ?', o: [
+      ['Salaires non payés', 'salaires'],
+      ['Harcèlement, violence ou autre acte délictueux au travail', 'plainte'],
+      ['Journaliste : clause de conscience ou cession du journal', R(['clause_conscience_journaliste'], 'Cas n) : l’indemnité de licenciement doit avoir été versée.')],
+      ['Assistant(e) maternel(le) : l’employeur refuse de faire vacciner l’enfant', R(['assistant_maternel_vaccin'], 'Cas q).')],
+      ['Contrat de couple : le conjoint a été licencié ou a quitté son emploi', R(['contrat_couple_indivisible'], 'Cas m).')],
+      ['Désaccord, conditions de travail, autre', R(['prise_acte_resiliation', 'demission_ordinaire'], 'Sans cas légitime, seule une décision du juge (prise d’acte, résiliation) peut changer la nature de la rupture.')]] },
+    salaires: { q: 'Une ordonnance de référé (prud’hommes) a-t-elle accordé une provision sur les salaires ?', o: [
+      ['Oui', R(['non_paiement_salaires'], 'Cas h).')], ['Non, pas encore', R(['non_paiement_salaires', 'prise_acte_resiliation'], 'Le cas h) exige l’ordonnance de référé : orienter vers le conseil de prud’hommes.')]] },
+    plainte: { q: 'Une plainte a-t-elle été déposée auprès du procureur (ou en gendarmerie, au commissariat) ?', o: [
+      ['Oui', R(['actes_delictueux'], 'Cas i).')], ['Non', R(['actes_delictueux', 'demission_ordinaire'], 'Sans plainte, la démission n’est pas légitime : l’inviter à porter plainte.')]] },
+    projet: { q: 'Quel est le projet ?', o: [
+      ['Un CDI, et l’employeur y a mis fin dans les 65 premiers jours travaillés', 'cdi'],
+      ['Un service civique ou un volontariat de solidarité internationale (VSI) d’au moins 1 an', R(['service_civique_volontariat'], 'Cas o).')],
+      ['Créer ou reprendre une entreprise, qui a cessé son activité', R(['echec_creation_entreprise'], 'Cas p) : cessation indépendante de la volonté du créateur.')],
+      ['Une reconversion ou une création préparée avant la démission (Transitions Pro)', R(['reconversion_transitions_pro'], 'L’attestation doit être obtenue AVANT la démission.')],
+      ['Une mobilité volontaire sécurisée', R(['mobilite_volontaire_securisee'])],
+      ['Un autre emploi ou projet', 'apres']] },
+    cdi: { q: 'La personne justifiait-elle de 3 ans d’affiliation continue avant de démissionner ?', o: [
+      ['Oui', R(['clause_sauvegarde_3ans'], 'Démission légitime (cas l).')], ['Non', 'apres']] },
+    apres: { q: 'Aucun cas légitime ne correspond. Depuis la démission, la personne a-t-elle retravaillé ?', o: [
+      ['Oui, au moins 65 jours ou 455 heures, avec une fin de contrat involontaire', R(['rattrapage_65j'], 'La démission n’est plus un obstacle.')],
+      ['Non, ou moins que cela', R(['reexamen_ipr_122j', 'demission_ordinaire'], 'Démission non légitime : réexamen possible par l’instance paritaire après 121 jours de chômage non indemnisé.')],
+      ['La démission concernait un emploi plus ancien que le dernier', R(['demission_emploi_anterieur'])]] }
+  };
+
+  let path = ['start'], result = null;
+  const motif = id => DEMISSION_MOTIFS.find(m => m.id === id);
+
+  function render() {
+    const box = document.getElementById('dm-quiz-body'); if (!box) return;
+    const node = T[path[path.length - 1]];
+    const crumbs = path.length > 1 ? '<div class="dmq-steps">Question ' + path.length + '</div>' : '';
+    if (result) {
+      box.innerHTML = '<div class="dmq-res"><b>Motif à privilégier</b>' + (result.note ? '<p>' + esc(result.note) + '</p>' : '') +
+        result.res.map((id, i) => { const m = motif(id); if (!m) return ''; const lab = m.num ? 'Démission légitime n° ' + m.num + ' · cas ' + m.letter + ')' : esc(m.tag); return '<button type="button" class="dmq-pick' + (i ? ' alt' : '') + '" data-go="' + esc(id) + '"><small>' + (i ? 'À vérifier aussi · ' : '') + lab + '</small>' + esc(String(m.title).replace(/^(Démission|Voie de recours|Voie de rattrapage|Licenciement)\s*:\s*/i, '')) + '</button>'; }).join('') +
+        '</div><div class="dmq-nav"><button type="button" data-back>← Modifier la dernière réponse</button><button type="button" data-reset>Recommencer</button></div>';
+      return;
+    }
+    box.innerHTML = crumbs + '<p class="dmq-q">' + esc(node.q) + '</p>' + (node.h ? '<p class="dmq-h">' + esc(node.h) + '</p>' : '') +
+      '<div class="dmq-opts">' + node.o.map((o, i) => '<button type="button" data-o="' + i + '">' + esc(o[0]) + '</button>').join('') + '</div>' +
+      (path.length > 1 ? '<div class="dmq-nav"><button type="button" data-back>← Retour</button><button type="button" data-reset>Recommencer</button></div>' : '');
+  }
+
+  function mount() {
+    const chips = document.getElementById('demission-category-chips');
+    if (!chips || document.getElementById('dm-quiz')) return;
+    const d = document.createElement('details'); d.id = 'dm-quiz'; d.className = 'dm-quiz';
+    d.innerHTML = '<summary><span class="dmq-ic" aria-hidden="true">?</span><span><b>Trouver le bon motif</b><small>Quelques questions pour savoir quel cas privilégier</small></span></summary><div id="dm-quiz-body"></div>';
+    chips.parentNode.insertBefore(d, chips);
+    d.addEventListener('toggle', () => { if (d.open) render(); });
+    d.addEventListener('click', e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.o != null) {
+        const o = T[path[path.length - 1]].o[+t.dataset.o][1];
+        if (typeof o === 'string') path.push(o); else result = o;
+        render();
+      } else if (t.hasAttribute('data-back')) { if (result) result = null; else if (path.length > 1) path.pop(); render(); }
+      else if (t.hasAttribute('data-reset')) { path = ['start']; result = null; render(); }
+      else if (t.dataset.go) {
+        try { selectDemissionCategory('all'); selectDemissionMotif(t.dataset.go); } catch (er) {}
+        const pane = document.getElementById('demission-detail-pane'); if (pane) pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    render();
+  }
+  window.ftDemissionQuiz = () => { mount(); const d = document.getElementById('dm-quiz'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+  /* l'arbre ne renvoie que vers des fiches existantes */
+  window.FT_DM_TREE_CHECK = () => { const bad = []; Object.keys(T).forEach(k => T[k].o.forEach(o => { const v = o[1]; if (typeof v === 'string') { if (!T[v]) bad.push(k + '→' + v); } else v.res.forEach(id => { if (!motif(id)) bad.push(k + '→' + id); }); })); return bad; };
+  const rc = window.renderDemissionCategories;
+  window.renderDemissionCategories = function () { const r = rc.apply(this, arguments); mount(); return r; };
+  mount();
+})();
