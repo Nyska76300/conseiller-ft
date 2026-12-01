@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'css', 'ui-pro.css')
 OUT = os.path.join(ROOT, 'assets', 'css', 'widgets-classique.css')
 KEEP = re.compile(r'pro-wg|\.wg-|wg-m-|body>\.ft-split-host|#ft-foot\b|#floating-calculator|#datecalc-popover|header :is\(#datecalc-toggle')
+HDR = re.compile(r'header>div:last-child>button|header>div:last-child\{|header #ft-acct>button|#ft-pi-btn|#rp-btn|#ft-tts|#datecalc-toggle|#header-calc-btn|#theme-toggle-btn|#data-btn|#ft-prefs-btn|#ft-tools-btn|^html\.ui-pro(\.theme-light|:not\(\.theme-light\))? header( button| a| input)?$')
 VARS = {'html.ui-pro', 'html.ui-pro:not(.theme-light)'}
 
 
@@ -61,10 +62,20 @@ def keep_rule(pre, body):
         return conv(pre) + '{' + body.strip() + '}'
     if 'print' in pre:
         return None
-    sel = [x for x in items if KEEP.search(x) or (x.startswith('html.ui-pro') and re.search(r'\.ios-ic(\s|$|:)|\.ios-ic svg', x) and 'pro-hs' not in x and 'ft-ptabs' not in x)]
+    sel = [x for x in items if (HDR.search(x) and 'hsearch' not in x and 'has(' not in x) or KEEP.search(x) or (x.startswith('html.ui-pro') and re.search(r'\.ios-ic(\s|$|:)|\.ios-ic svg', x) and 'pro-hs' not in x and 'ft-ptabs' not in x)]
     if not sel:
         return None
     return ','.join(conv(x) for x in sel) + '{' + body.strip() + '}'
+
+
+EXTRA = """/* Thème classique : barre de widgets flottante (elle ne réserve pas de place) et plus transparente */
+html.wg-on body>.ft-split-host,html.wg-on #ft-foot{margin-right:0!important}
+html.wg-on .pro-wg{background:rgba(255,255,255,.34)!important;backdrop-filter:blur(18px) saturate(1.5)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 16px 36px rgba(20,40,90,.22)!important}
+html.wg-on:not(.theme-light) .pro-wg{background:rgba(18,28,52,.36)!important;border-color:rgba(160,190,255,.22)!important;box-shadow:0 16px 36px rgba(0,0,0,.4)!important}
+html.wg-on .pro-wg-tog{background:rgba(255,255,255,.5)!important}
+html.wg-on:not(.theme-light) .pro-wg-tog{background:rgba(18,28,52,.5)!important}
+/* Thème classique : libellés des boutons du haut masqués comme dans le style institutionnel */
+html.wg-on header #ft-tts span:not(.sr-only),html.wg-on header #ft-pi-btn span:not(.sr-only){display:none!important}"""
 
 
 def build():
@@ -79,6 +90,7 @@ def build():
             r = keep_rule(pre, body)
             if r:
                 parts.append(r)
+    parts.append(EXTRA)
     return '\n'.join(parts) + '\n'
 
 

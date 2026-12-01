@@ -1,16 +1,54 @@
 /* Généré par tools/widgets_classique.py à partir de ui-pro.css : ne pas modifier à la main. */
 html.wg-on{--pro-bg:#f3f6fb;--pro-card:#fff;--pro-line:#d9e0ea;--pro-line2:#e7ecf3;--pro-text:#14264d;--pro-sub:#4e5f7a;--pro-mute:#6b7a90;--pro-blue:#0b5cd5;--pro-blue-d:#0947a8;--pro-blue-l:#eaf1fc}
 html.wg-on:not(.theme-light){--pro-bg:#0c1424;--pro-card:#121c30;--pro-line:#24314a;--pro-line2:#1b2740;--pro-text:#e4ebf6;--pro-sub:#a9b6cc;--pro-mute:#8492aa;--pro-blue:#5b9bff;--pro-blue-d:#3f84f2;--pro-blue-l:rgba(91,155,255,.14)}
+html.wg-on header{background:var(--pro-card)!important;border-bottom:1px solid var(--pro-line)!important;box-shadow:none!important}
+html.wg-on header button,html.wg-on header a{box-shadow:none!important}
+html.wg-on header input{background:var(--pro-bg)!important;border-color:var(--pro-line)!important}
+html.wg-on:not(.theme-light) header input{background:#0c1424!important}
 html.wg-on .ios-ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:6px;background:var(--ios,#8e8e93);color:#fff}
 html.wg-on .ios-ic svg{width:13px;height:13px}
+@media (min-width:641px){
+  html.wg-on #datecalc-toggle,html.wg-on #header-calc-btn,html.wg-on #theme-toggle-btn,html.wg-on #ft-prefs-btn{display:inline-flex!important}
+  html.wg-on #ft-tools-btn{display:none!important}
+}
+html.wg-on header>div:last-child>button:not(#fp-pill),html.wg-on header #ft-acct>button{height:36px;min-width:36px;padding:0 9px!important;align-items:center;justify-content:center;gap:6px;border-radius:9px!important;background:transparent!important;border:1px solid var(--pro-line)!important;color:var(--pro-sub)!important;box-shadow:none!important;font-weight:600}
+html.wg-on header>div:last-child>button:not(#fp-pill):hover{background:var(--pro-blue-l)!important;color:var(--pro-blue)!important;border-color:var(--pro-blue-l)!important}
+html.wg-on header>div:last-child>button svg,html.wg-on header>div:last-child>button i{width:17px!important;height:17px!important;color:currentColor!important}
+html.wg-on #header-calc-btn span,html.wg-on #ft-prefs-btn span,html.wg-on #datecalc-toggle span:not(.sr-only){display:none!important}
+html.wg-on #ft-pi-btn{background:transparent!important}
+html.wg-on header #ft-acct>button{padding:0 11px!important}
 html.wg-on{--st-ok:#1a7f37;--st-ok-bg:#e9f6ee;--st-ko:#c42b2b;--st-ko-bg:#fdeeee;--st-wa:#a85a00;--st-wa-bg:#fff4e0}
 html.wg-on:not(.theme-light){--st-ok:#4cc673;--st-ok-bg:rgba(76,198,115,.13);--st-ko:#ff6b6b;--st-ko-bg:rgba(255,107,107,.13);--st-wa:#ffb340;--st-wa-bg:rgba(255,179,64,.13)}
 html.wg-on{--pro-sh1:0 1px 2px rgba(16,32,72,.06),0 4px 14px rgba(16,32,72,.06);--pro-sh2:0 2px 4px rgba(16,32,72,.06),0 12px 32px rgba(16,32,72,.10);--pro-card-g:linear-gradient(180deg,#ffffff 0%,#fbfcfe 100%);--pro-btn-g:linear-gradient(180deg,#2a7bf4 0%,#0b5cd5 100%)}
 html.wg-on:not(.theme-light){--pro-sh1:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28);--pro-sh2:0 2px 6px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.38);--pro-card-g:linear-gradient(180deg,#16233d 0%,#111b30 100%);--pro-btn-g:linear-gradient(180deg,#4c8ffa 0%,#2463d8 100%)}
+html.wg-on.theme-light header{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(250,252,255,.92))!important}
+html.wg-on:not(.theme-light) header{background:linear-gradient(180deg,rgba(20,32,56,.97),rgba(16,27,48,.95))!important}
 html.wg-on .ios-ic{background-image:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 55%,rgba(0,0,0,.08) 100%)!important;box-shadow:0 1px 2px rgba(0,0,0,.18),inset 0 .5px 0 rgba(255,255,255,.35)!important}
+html.wg-on header{--hc:#0a84ff}
+html.wg-on #ft-pi-btn{--hc:#e6a800}
+html.wg-on #rp-btn{--hc:#ff7a00}
+html.wg-on #ft-tts{--hc:#af52de}
+html.wg-on #datecalc-toggle{--hc:#0a84ff}
+html.wg-on #header-calc-btn{--hc:#30b84f}
+html.wg-on #theme-toggle-btn{--hc:#5e5ce6}
+html.wg-on #data-btn{--hc:#00a6a6}
+html.wg-on #ft-prefs-btn{--hc:#6e6e76}
+html.wg-on header #ft-acct>button{--hc:#0a84ff}
+html.wg-on.theme-light #theme-toggle-btn{--hc:#5e5ce6}
+html.wg-on:not(.theme-light) #theme-toggle-btn{--hc:#ffb020}
+html.wg-on header>div:last-child>button:not(#fp-pill),html.wg-on header #ft-acct>button{color:var(--hc)!important;background:color-mix(in srgb,var(--hc) 11%,transparent)!important;border-color:color-mix(in srgb,var(--hc) 26%,transparent)!important}
+html.wg-on header>div:last-child>button:not(#fp-pill):hover,html.wg-on header #ft-acct>button:hover{color:#fff!important;background:var(--hc)!important;border-color:var(--hc)!important;box-shadow:0 4px 12px color-mix(in srgb,var(--hc) 35%,transparent)!important}
+html.wg-on header #ft-acct>button{color:var(--pro-text)!important}
+html.wg-on header #ft-acct>button svg{color:var(--hc)!important}
+html.wg-on #ft-pi-btn.has-note{background:color-mix(in srgb,var(--hc) 22%,transparent)!important}
+html.wg-on #ft-prefs-btn,html.wg-on #data-btn{display:none!important}
 html.wg-on .ios-ic{background:linear-gradient(180deg,color-mix(in srgb,var(--ios,#0a84ff) 62%,#fff) 0%,var(--ios,#0a84ff) 52%,color-mix(in srgb,var(--ios,#0a84ff) 84%,#000) 100%)!important;
   border-radius:24%!important;
   box-shadow:0 1px 1.5px rgba(0,0,0,.16),0 3px 8px color-mix(in srgb,var(--ios,#0a84ff) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.08)!important}
+html.wg-on header>div:last-child>button:not(#fp-pill),html.wg-on header #ft-acct>button{background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 17%,transparent),color-mix(in srgb,var(--hc) 6%,transparent))!important;box-shadow:0 1px 2px color-mix(in srgb,var(--hc) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.5)!important}
+html.wg-on:not(.theme-light) header>div:last-child>button:not(#fp-pill),html.wg-on:not(.theme-light) header #ft-acct>button{box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)!important}
+html.wg-on header>div:last-child>button:not(#fp-pill):hover,html.wg-on header #ft-acct>button:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 80%,#fff),var(--hc))!important}
+html.wg-on.theme-light header{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
 .pro-wg,.pro-wg-pan{display:none}
 @media (min-width:900px){
   html.wg-on .pro-wg{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;padding:9px 7px;border-radius:20px;background:rgba(255,255,255,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 30px rgba(40,70,150,.18)}
@@ -85,3 +123,11 @@ html.wg-on:not(.theme-light){--pro-card-g:linear-gradient(160deg,#1a2c55 0%,#152
   html.wg-on.wg-m-hide .pro-wg-pan{display:none!important}
   html.wg-on.wg-m-hide body>.ft-split-host,html.wg-on.wg-m-hide #ft-foot{margin-right:14px!important}
 }
+/* Thème classique : barre de widgets flottante (elle ne réserve pas de place) et plus transparente */
+html.wg-on body>.ft-split-host,html.wg-on #ft-foot{margin-right:0!important}
+html.wg-on .pro-wg{background:rgba(255,255,255,.34)!important;backdrop-filter:blur(18px) saturate(1.5)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 16px 36px rgba(20,40,90,.22)!important}
+html.wg-on:not(.theme-light) .pro-wg{background:rgba(18,28,52,.36)!important;border-color:rgba(160,190,255,.22)!important;box-shadow:0 16px 36px rgba(0,0,0,.4)!important}
+html.wg-on .pro-wg-tog{background:rgba(255,255,255,.5)!important}
+html.wg-on:not(.theme-light) .pro-wg-tog{background:rgba(18,28,52,.5)!important}
+/* Thème classique : libellés des boutons du haut masqués comme dans le style institutionnel */
+html.wg-on header #ft-tts span:not(.sr-only),html.wg-on header #ft-pi-btn span:not(.sr-only){display:none!important}
