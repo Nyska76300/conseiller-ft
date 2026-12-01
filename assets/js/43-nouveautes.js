@@ -2,6 +2,7 @@
   /* Nouveautés : ajouter une entrée en haut de la liste à chaque mise à jour
      (v = même valeur que la balise ft-version). */
   var NEWS = [
+    { v: '2026-12-01.3', date: '01/12/2026', items: ['Démission pendant l’indemnisation : les 3 cas de maintien des allocations sont détaillés (88 jours ou 610 heures, moins de 6 jours travaillés ou 8 jours calendaires, moins de 17 heures par semaine).'] },
     { v: '2026-12-01.2', date: '01/12/2026', items: [
       'Démission, relecture complète du règlement : ajout de la mobilité volontaire sécurisée, de la fin de contrat pendant une disponibilité ou un congé, de la fin de CDD après deux refus de CDI, de la rupture conventionnelle (individuelle ou collective) et de la fin de CDD ou de mission ; droit d’option et démission après demande de CEP précisés.'
     ] },

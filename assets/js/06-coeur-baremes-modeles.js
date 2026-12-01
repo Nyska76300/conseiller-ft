@@ -616,11 +616,11 @@
         id: "demission_pendant_indemnisation",
         title: "Démission d’un emploi repris pendant l’indemnisation",
         category: "Non légitime & cas particuliers",
-        summary: "Le demandeur d’emploi indemnisé reprend un emploi puis démissionne : selon la durée travaillée, l’indemnisation reprend ou non.",
+        summary: "Le demandeur d’emploi indemnisé reprend un emploi puis démissionne. L’indemnisation est maintenue dans 3 cas : moins de 88 jours ou 610 heures travaillés, contrat de moins de 6 jours, ou moins de 17 heures par semaine.",
         tag: "Art. 26 § 1 et § 2",
         badgeColor: "bg-amber-500/10 text-amber-300 border-amber-500/20",
         icon: "refresh-ccw",
-        conditions: "Moins de 88 jours travaillés ou 610 heures sur l’emploi quitté : la démission ne fait pas obstacle, le reliquat reprend. À partir de 88 jours ou 610 heures : la démission bloque la reprise ou la poursuite des droits. Pas d’effet non plus si l’emploi quitté a duré moins de 6 jours travaillés ou représentait moins de 17 heures par semaine, ou si la personne a l’âge de la retraite à taux plein.",
+        conditions: "Moins de 88 jours travaillés ou 610 heures sur l’emploi quitté : la démission ne fait pas obstacle, le reliquat reprend. À partir de 88 jours ou 610 heures : la démission bloque la reprise ou la poursuite des droits. Pas d’effet non plus si l’emploi quitté a duré moins de 6 jours travaillés (ou 8 jours calendaires) ou représentait moins de 17 heures par semaine, ou si la personne a l’âge de la retraite à taux plein.",
         justificatifs: ["Attestation employeur de l’emploi quitté (jours et heures travaillés)", "Contrat de travail (durée hebdomadaire)"],
         delais: "La reprise du reliquat est possible tant que le délai de déchéance n’est pas dépassé (durée des droits + 3 ans).",
         vigilance: "Activité conservée : la démission d’une activité exercée en même temps que l’indemnisation ne peut pas être opposée plus tard et n’empêche pas la révision des droits après la perte d’une autre activité. Droit d’option possible (art. 26 § 3) avec 130 jours ou 910 heures (108 jours ou 758 heures pour les primo-entrants) si le reliquat est de 20 € par jour ou moins, ou si le nouveau droit est supérieur d’au moins 30 % : demande écrite sous 21 jours, irrévocable."
