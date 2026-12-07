@@ -1,6 +1,29 @@
 {
   "format": 1,
-  "verifie_le": "2026-11-30",
+  "verifie_le": "2026-12-07",
   "note": "Mises à jour réglementaires publiées par la veille automatique. Chaque mise à jour est visible par l'administrateur dès sa publication, et par les conseillers seulement après validation dans l'Espace administrateur.",
-  "updates": []
+  "updates": [
+    {
+      "id": "2026-12-07-indisponibilite-conge-paternite",
+      "date": "2026-12-07",
+      "titre": "Congé de paternité, d’adoption ou supplémentaire de naissance : demandeur d’emploi non immédiatement disponible",
+      "effet": "2026-11-28",
+      "resume": [
+        "Demandeur d’emploi en congé de paternité et d’accueil de l’enfant, en congé d’adoption ou en congé supplémentaire de naissance : immédiatement disponible → non immédiatement disponible.",
+        "Il doit signaler ce congé à France Travail.",
+        "Texte : décret n° 2026-1090 du 24 novembre 2026 (JO du 27/11/2026), en vigueur le 28/11/2026. Aucune valeur du barème modifiée : textes des fiches mis à jour dans la branche de code."
+      ],
+      "sources": [
+        {
+          "label": "Service-public : « Chômage : du nouveau pour les bénéficiaires d’un congé de paternité ou d’adoption » (03/12/2026)",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19170"
+        },
+        {
+          "label": "Légifrance : décret n° 2026-1090 du 24 novembre 2026",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055150180"
+        }
+      ],
+      "code": "veille/2026-12-07-indisponibilite-conge-paternite"
+    }
+  ]
 }
