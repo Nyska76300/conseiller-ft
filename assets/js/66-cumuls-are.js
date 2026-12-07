@@ -18,7 +18,8 @@
     mater: ['France Travail : congé maternité ou adoption', 'https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/allocations-et-aides--les-repons/allocations--attention-aux-idees/est-ce-que-je-perds-mes-droits-1.html'],
     pater: ['Unédic : congé maternité ou paternité', 'https://www.unedic.org/l-assurance-chomage-et-vous/demandeur-d-emploi-ou-salarie/mes-droits-en-fonction-de-mon-parcours/je-suis-en-conge-maternite-ou-en-conge-paternite-que-deviennent-mes-allocations-chomage'],
     civ: ['France Travail : service civique et volontariat', 'https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/a-chaque-situation-son-allocatio/quelle-est-ma-situation-personne/je-suis-en-service-civique-volon.html'],
-    aref: ['Service-public : formation et AREF', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1605']
+    aref: ['Service-public : formation et AREF', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1605'],
+    indispo: ['Service-public : congé de paternité ou d’adoption et disponibilité (03/12/2026)', 'https://www.service-public.gouv.fr/particuliers/actualites/A19170']
   };
   const DATA = [
     ['ok', 'Cumulable', 'L’ARE est versée en totalité.', [
@@ -39,7 +40,7 @@
     ]],
     ['no', 'Non cumulable', 'Le versement de l’ARE s’arrête ou est remplacé.', [
       ['Arrêt maladie, accident du travail', 'Le versement de l’ARE est interrompu (les IJ de l’Assurance maladie prennent le relais). Les droits ne sont pas perdus : la période non payée prolonge l’indemnisation. Arrêt de plus de 15 jours : la personne n’est plus considérée comme demandeur d’emploi et doit se réinscrire dans les 5 jours suivant la fin de l’arrêt.', ['maladie', 'maladie2']],
-      ['Congé maternité, paternité ou d’adoption', 'ARE suspendue pendant le congé, remplacée par les IJ. Les droits restants reprennent ensuite, dans les mêmes conditions.', ['mater', 'pater']],
+      ['Congé maternité, paternité ou d’adoption', 'ARE suspendue pendant le congé, remplacée par les IJ. Les droits restants reprennent ensuite, dans les mêmes conditions. Depuis le 28/11/2026 (décret n° 2026-1090 du 24/11/2026), le demandeur d’emploi en congé de paternité et d’accueil de l’enfant, en congé d’adoption ou en congé supplémentaire de naissance n’est plus considéré comme immédiatement disponible : il doit signaler ce congé à France Travail.', ['mater', 'pater', 'indispo']],
       ['Service civique ou volontariat (VIE, VIA)', 'L’ARE d’un allocataire déjà indemnisé est suspendue pendant la mission. Ces périodes allongent le délai de déchéance des droits.', ['civ']],
       ['Allocation de solidarité spécifique (ASS)', 'Ne peut être versée qu’après épuisement de l’ARE : jamais en même temps.', ['minima2']],
       ['Formation prescrite par France Travail', 'L’ARE est remplacée par l’AREF pendant la formation.', ['aref']]
@@ -52,7 +53,7 @@
       DATA.map(c => '<div class="cu-col cu-' + c[0] + '"><div class="cu-col-h"><span class="cu-dot" aria-hidden="true"></span><strong>' + esc(c[1]) + '</strong><span class="cu-n">' + c[3].length + '</span></div><p class="cu-col-s">' + esc(c[2]) + '</p>' +
         c[3].map(it => '<details class="cu-it" data-k="' + esc((it[0] + ' ' + it[1]).toLowerCase()) + '"><summary>' + esc(it[0]) + '</summary><p>' + esc(it[1]) + '</p><div class="cu-src">' +
           it[2].map(k => '<a href="' + S[k][1] + '" target="_blank" rel="noopener noreferrer">' + esc(S[k][0]) + ' ↗</a>').join('') + '</div></details>').join('') + '</div>').join('') +
-      '</div><p class="cu-note">Synthèse indicative (novembre 2026) : la décision notifiée et le règlement d’assurance chômage font foi. Toute activité ou tout revenu se déclare à l’actualisation.</p></section>';
+      '</div><p class="cu-note">Synthèse indicative (décembre 2026) : la décision notifiée et le règlement d’assurance chômage font foi. Toute activité ou tout revenu se déclare à l’actualisation.</p></section>';
   }
   function mount() {
     const w = $('wiz-cumul'); if (!w) return;
